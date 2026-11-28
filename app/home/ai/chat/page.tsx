@@ -2,6 +2,7 @@
 
 import JournalAttachPicker from "@/components/ai/JournalAttachPicker";
 import MarkdownMessage from "@/components/ai/MarkdownMessage";
+import PlanSuggestionCard from "@/components/ai/PlanSuggestionCard";
 import DashboardShell from "@/components/dashboard/DashboardShell";
 import Button from "@/components/ui/Button";
 import { getApiErrorMessage } from "@/lib/axios";
@@ -666,6 +667,38 @@ export default function JuvoAIChatPage() {
                               ) : (
                                 <MarkdownMessage content={message.content} />
                               )}
+                              {!fromUser &&
+                              Array.isArray(message.planSuggestionDetails) &&
+                              message.planSuggestionDetails.length
+                                ? message.planSuggestionDetails.map(
+                                    (suggestion) => (
+                                      <PlanSuggestionCard
+                                        key={suggestion._id}
+                                        suggestion={suggestion}
+                                        onResolved={(next) => {
+                                          setMessages((current) =>
+                                            current.map((item, itemIndex) => {
+                                              if (itemIndex !== index) {
+                                                return item;
+                                              }
+                                              return {
+                                                ...item,
+                                                planSuggestionDetails: (
+                                                  item.planSuggestionDetails ||
+                                                  []
+                                                ).map((entry) =>
+                                                  entry._id === next._id
+                                                    ? next
+                                                    : entry,
+                                                ),
+                                              };
+                                            }),
+                                          );
+                                        }}
+                                      />
+                                    ),
+                                  )
+                                : null}
                               {!fromUser ? (
                                 <button
                                   type="button"

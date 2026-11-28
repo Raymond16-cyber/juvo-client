@@ -31,6 +31,7 @@ const titles: Record<string, string> = {
   "/home/calendar": "Calendar",
   "/home/analytics": "Analytics",
   "/home/insights": "Insights",
+  "/home/plan": "Trading Plan",
   "/home/ai/chat": "Juvo AI",
   "/home/growth": "Growth",
   "/home/accounts/trading": "Accounts",

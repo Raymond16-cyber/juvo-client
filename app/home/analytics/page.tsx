@@ -214,6 +214,101 @@ export default function AnalyticsPage() {
 
         <PeriodReviewCard />
 
+        <Card className="p-4 sm:p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+                Plan compliance
+              </h2>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                How journaled sessions compared with the plan version in force at
+                the time.
+              </p>
+            </div>
+            <ShieldCheck className="text-primary" size={18} />
+          </div>
+          {data?.planCompliance?.evaluatedJournals ? (
+            <div className="mt-4 space-y-4">
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-white/[0.04]">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Evaluated days
+                  </p>
+                  <p className="mt-1 text-xl font-semibold text-slate-950 dark:text-white">
+                    {data.planCompliance.evaluatedJournals}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-white/[0.04]">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Average score
+                  </p>
+                  <p className="mt-1 text-xl font-semibold text-slate-950 dark:text-white">
+                    {data.planCompliance.averageScore == null
+                      ? "n/a"
+                      : `${data.planCompliance.averageScore}%`}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-white/[0.04]">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Followed days
+                  </p>
+                  <p className="mt-1 text-xl font-semibold text-slate-950 dark:text-white">
+                    {data.planCompliance.followedVsViolated.followed.journals}
+                  </p>
+                </div>
+              </div>
+              <div className="grid gap-3 lg:grid-cols-2">
+                {(["followed", "violated"] as const).map((bucket) => {
+                  const item = data.planCompliance?.followedVsViolated[bucket];
+                  return (
+                    <div
+                      key={bucket}
+                      className="rounded-xl border border-slate-200 p-3 dark:border-white/10"
+                    >
+                      <p className="font-semibold capitalize text-slate-950 dark:text-white">
+                        {bucket} sessions
+                      </p>
+                      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                        Win rate {formatNumber(item?.winRate || 0, 1)}% · avg R{" "}
+                        {item?.avgRr == null ? "n/a" : formatNumber(item.avgRr, 2)} ·
+                        avg P/L{" "}
+                        {item?.avgPnl == null
+                          ? "n/a"
+                          : formatMoney(item.avgPnl, currency)}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+              {data.planCompliance.mostViolatedRules.length ? (
+                <div>
+                  <p className="text-sm font-semibold text-slate-950 dark:text-white">
+                    Most frequent rule breaks
+                  </p>
+                  <ul className="mt-2 space-y-1 text-sm text-slate-600 dark:text-slate-300">
+                    {data.planCompliance.mostViolatedRules.map((rule) => (
+                      <li key={rule.rule}>
+                        {rule.rule} · {rule.count}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {data.planCompliance.note ? (
+                <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
+                  {data.planCompliance.note}
+                </p>
+              ) : null}
+            </div>
+          ) : (
+            <EmptyState
+              icon={ShieldCheck}
+              title="No compliance reviews yet"
+              body="Run plan compliance from a journal entry to start tracking followed vs violated sessions."
+            />
+          )}
+        </Card>
+
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">

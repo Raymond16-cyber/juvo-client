@@ -101,6 +101,28 @@ export interface AnalyticsData {
     };
   };
   insights: AnalyticsInsight[];
+  planCompliance?: {
+    evaluatedJournals: number;
+    averageScore: number | null;
+    mostViolatedRules: Array<{ rule: string; count: number }>;
+    followedVsViolated: {
+      followed: {
+        journals: number;
+        trades: number;
+        winRate: number;
+        avgRr: number | null;
+        avgPnl: number | null;
+      };
+      violated: {
+        journals: number;
+        trades: number;
+        winRate: number;
+        avgRr: number | null;
+        avgPnl: number | null;
+      };
+    };
+    note?: string;
+  };
   accounts: Array<{
     _id: string;
     accountName: string;

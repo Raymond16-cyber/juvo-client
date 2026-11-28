@@ -1,7 +1,11 @@
+import { PlanSuggestion } from "@/types/trading-plan.types";
+
 export interface AiMessage {
   role: "user" | "assistant";
   content: string;
   createdAt?: string;
+  planSuggestions?: string[];
+  planSuggestionDetails?: PlanSuggestion[];
 }
 
 export interface AiConversationSummary {
@@ -26,6 +30,7 @@ export interface AiChatResponse {
     title: string;
     reply: string;
     messages: AiMessage[];
+    planSuggestions?: PlanSuggestion[];
     usage?: AiUsageSnapshot;
   };
   message: string;

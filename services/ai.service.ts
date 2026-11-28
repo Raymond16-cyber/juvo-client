@@ -78,6 +78,17 @@ export const planComplianceService = async (payload: {
   return response.data;
 };
 
+export const updatePlanComplianceService = async (payload: {
+  journalId: string;
+  label?: string;
+  ruleId?: string;
+  status: "followed" | "violated" | "not_applicable" | "needs_confirmation";
+  manualNote?: string;
+}) => {
+  const response = await api.patch("/ai/plan-compliance", { data: payload });
+  return response.data;
+};
+
 export const periodReviewService = async (payload: {
   period: "week" | "month";
   anchorDate?: string;
