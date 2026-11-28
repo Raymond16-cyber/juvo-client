@@ -1,5 +1,5 @@
 export function formatDate(value?: string | Date, options?: Intl.DateTimeFormatOptions) {
-  if (!value) return "—";
+  if (!value) return "-";
   return new Intl.DateTimeFormat("en", {
     month: "short",
     day: "numeric",

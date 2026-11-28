@@ -167,9 +167,9 @@ export default function PeriodReviewCard() {
           ) : null}
           {review.stats ? (
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Based on {review.stats.journalDays || 0} journaled days Â·{" "}
+              Based on {review.stats.journalDays || 0} journaled days  - {" "}
               {review.stats.periodTrades || 0} trades
-              {review.cached ? " Â· cached" : ""}
+              {review.cached ? " - cached" : ""}
             </p>
           ) : null}
           {improvements.length ? (

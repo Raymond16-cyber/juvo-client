@@ -19,14 +19,14 @@ function getAccountName(journal: JournalHistoryItem) {
     return "Trading account";
   }
 
-  return `${journal.tradingAccount.accountName} Â· ${journal.tradingAccount.broker}`;
+  return `${journal.tradingAccount.accountName} - ${journal.tradingAccount.broker}`;
 }
 
 function journalLabel(journal: JournalHistoryItem) {
   const note = journal.psychology?.beforeTrading?.trim();
   if (note) return note;
   const symbols = journal.trades?.map((trade) => trade.symbol).filter(Boolean);
-  if (symbols?.length) return symbols.slice(0, 3).join(" Â· ");
+  if (symbols?.length) return symbols.slice(0, 3).join(" - ");
   return getAccountName(journal);
 }
 

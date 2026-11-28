@@ -234,7 +234,7 @@ export default function Hero() {
                             : "border-white/5 bg-white/[0.02] text-slate-500"
                         }`}
                       >
-                        {value || "â€¢"}
+                        {value || "-"}
                       </div>
                     ))}
                   </div>

@@ -378,7 +378,7 @@ export default function TradeSetupCalculator({
           <Calculator size={16} className="text-primary" />
           Planned setup
           {loading ? (
-            <span className="text-xs font-medium text-slate-400">Updating…</span>
+            <span className="text-xs font-medium text-slate-400">Updating...</span>
           ) : null}
         </div>
         {error ? (
@@ -390,7 +390,7 @@ export default function TradeSetupCalculator({
               <strong>
                 {preview.values.riskAmount != null
                   ? formatMoney(preview.values.riskAmount, accountCurrency)
-                  : "—"}
+                  : " - "}
               </strong>
               {preview.values.riskBasis
                 ? ` (${preview.values.riskPercentage}% of ${preview.values.riskBasis})`
@@ -400,8 +400,8 @@ export default function TradeSetupCalculator({
               {targetMode === "rr" ? "Take-profit" : "Planned RR"}:{" "}
               <strong>
                 {targetMode === "rr"
-                  ? preview.values.takeProfit ?? "—"
-                  : preview.values.plannedRR ?? "—"}
+                  ? preview.values.takeProfit ?? " - "
+                  : preview.values.plannedRR ?? " - "}
               </strong>
             </p>
             <p>
@@ -409,14 +409,14 @@ export default function TradeSetupCalculator({
               <strong>
                 {preview.values.estimatedReward != null
                   ? formatMoney(preview.values.estimatedReward, accountCurrency)
-                  : "—"}
+                  : " - "}
               </strong>
             </p>
             <p>
               Size:{" "}
-              <strong>{preview.values.lotSize ?? value.lotSize ?? "—"}</strong>
+              <strong>{preview.values.lotSize ?? value.lotSize ?? " - "}</strong>
               {preview.values.sizingConfidence
-                ? ` · ${preview.values.sizingConfidence}`
+                ? ` - ${preview.values.sizingConfidence}`
                 : ""}
             </p>
             {preview.values.fx?.rate && preview.values.fx.source !== "same-currency" ? (

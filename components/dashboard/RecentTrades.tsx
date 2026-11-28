@@ -137,9 +137,9 @@ export default function RecentTrades({
                         </span>
                       </div>
                       <p className="mt-1.5 truncate text-sm text-slate-500 dark:text-slate-400">
-                        {formatDate(trade.openedAt || trade.journalDate || trade.createdAt)} ·{" "}
+                        {formatDate(trade.openedAt || trade.journalDate || trade.createdAt)}  - {" "}
                         {trade.instrument}
-                        {trade.session ? ` · ${trade.session}` : ""}
+                        {trade.session ? ` - ${trade.session}` : ""}
                       </p>
                     </div>
                     <div className="shrink-0 text-right tabular-nums">
@@ -209,7 +209,7 @@ function LivePositionCard({
           </span>
         </div>
         <p className="mt-2 truncate text-sm text-slate-500 dark:text-slate-400">
-          {position.direction} ·{" "}
+          {position.direction}  - {" "}
           {position.lotSize
             ? `${formatNumber(position.lotSize, 2)} lots`
             : "Lot size unavailable"}

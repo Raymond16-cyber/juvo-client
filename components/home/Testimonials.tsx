@@ -13,28 +13,28 @@ import {
 const notes = [
   {
     name: "Ada",
-    desk: "Gold · London",
+    desk: "Gold - London",
     date: "12 Aug",
     quote:
-      "Tuesday I revenge-traded gold after a stop. Juvo put it next to Monday’s ‘I will wait for confirmation.’ That was enough. I didn’t need a coach for that one.",
+      "Tuesday I revenge-traded gold after a stop. Juvo put it next to Monday's 'I will wait for confirmation.' That was enough. I didn't need a coach for that one.",
     flags: ["Revenge: yes", "Plan: no"],
     initials: "A",
   },
   {
     name: "Kofi",
-    desk: "Indices · NY",
+    desk: "Indices - NY",
     date: "3 Sep",
     quote:
-      "I stopped counting green days. I count days I followed the plan. The calendar doesn’t care that I ‘felt’ the open — it just shows four trades after two losses.",
+      "I stopped counting green days. I count days I followed the plan. The calendar doesn't care that I 'felt' the open - it just shows four trades after two losses.",
     flags: ["Overtraded", "NY overlap"],
     initials: "K",
   },
   {
     name: "Mira",
-    desk: "EURUSD · Asia",
+    desk: "EURUSD - Asia",
     date: "21 Jul",
     quote:
-      "It’s the only place I admit I entered early. Spreadsheets still said I was up. The note said I was impatient. I believe the note.",
+      "It's the only place I admit I entered early. Spreadsheets still said I was up. The note said I was impatient. I believe the note.",
     flags: ["Impatience", "Plan: no"],
     initials: "M",
   },
@@ -76,7 +76,7 @@ export default function Testimonials() {
             aria-hidden
           />
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary/80">
-            {active.date} · {active.desk}
+            {active.date} - {active.desk}
           </p>
 
           <AnimatePresence mode="wait">
@@ -88,7 +88,7 @@ export default function Testimonials() {
               transition={{ duration: 0.35, ease: homeEase }}
               className="mt-5 text-xl font-medium leading-8 text-slate-950 dark:text-white sm:text-2xl sm:leading-10"
             >
-              “{active.quote}”
+              "{active.quote}"
             </motion.blockquote>
           </AnimatePresence>
 

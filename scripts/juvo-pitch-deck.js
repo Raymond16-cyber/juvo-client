@@ -1,5 +1,5 @@
 /**
- * JUVO — Idea2Impact Pitch Deck (Speaking-Cue Edition)
+ * JUVO - Idea2Impact Pitch Deck (Speaking-Cue Edition)
  * Don't just trade. Understand your trading.
  *
  * Design goal: 70% talking points / 30% supporting visuals.
@@ -260,7 +260,7 @@ function headline(slide, text, y = 0.55, h = 0.55) {
   });
 }
 
-/** Vertical cue list — short prompts, not paragraphs */
+/** Vertical cue list - short prompts, not paragraphs */
 function cueList(slide, items, opts = {}) {
   const {
     x = 0.55,
@@ -318,7 +318,7 @@ function addSpeakerNotes(slide, keyMessage, talkingPoints, transition, duration)
 const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9";
 pres.author = "Uchenna Raymond";
-pres.title = "JUVO — Idea2Impact Pitch Deck";
+pres.title = "JUVO - Idea2Impact Pitch Deck";
 pres.subject = "Speaking-cue deck for live product presentation";
 
 const missing = Object.keys(ASSET_CANDIDATES).filter((k) => !resolveAsset(k));
@@ -327,7 +327,7 @@ if (missing.length) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 1 — JUVO
+// 1 - JUVO
 // ═══════════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -390,7 +390,7 @@ if (missing.length) {
     margin: 0,
   });
 
-  s.addText("The missing piece of every trader’s story.", {
+  s.addText("The missing piece of every trader's story.", {
     x: 0.55,
     y: 2.3,
     w: 9,
@@ -400,7 +400,7 @@ if (missing.length) {
     color: "93C5FD",
     margin: 0,
   });
-  s.addText("Trading Journal  ·  Behavioral Analytics  ·  Trading Discipline", {
+  s.addText("Trading Journal - Behavioral Analytics - Trading Discipline", {
     x: 0.55,
     y: 3.05,
     w: 8.8,
@@ -425,7 +425,7 @@ if (missing.length) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 2 — THE PROBLEM
+// 2 - THE PROBLEM
 // ═══════════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -436,7 +436,7 @@ if (missing.length) {
     x: 0.65, y: 1.55, w: 3.7, h: 0.3, fontFace: F.head,
     fontSize: 11, bold: true, color: C.slate, charSpacing: 1.2, margin: 0,
   });
-  s.addText("PRICE  ·  BALANCE  ·  P/L", {
+  s.addText("PRICE - BALANCE - P/L", {
     x: 0.65, y: 2.0, w: 3.9, h: 0.5, fontFace: F.head,
     fontSize: 20, bold: true, color: C.navy, margin: 0,
   });
@@ -463,7 +463,7 @@ if (missing.length) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 3 — THE INSIGHT
+// 3 - THE INSIGHT
 // ═══════════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -529,7 +529,7 @@ if (missing.length) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 4 — THE SOLUTION (Meet JUVO)
+// 4 - THE SOLUTION (Meet JUVO)
 // ═══════════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -554,7 +554,7 @@ if (missing.length) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 5 — HOW JUVO WORKS
+// 5 - HOW JUVO WORKS
 // ═══════════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -606,7 +606,7 @@ if (missing.length) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 6 — TECHNICAL EXECUTION
+// 6 - TECHNICAL EXECUTION
 // ═══════════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -637,7 +637,7 @@ if (missing.length) {
     x: 0.55, y: 4.28, w: 8.9, h: 0.02,
     fill: { color: C.light }, line: { width: 0 },
   });
-  s.addText("Accounts  ·  Trade capture  ·  Journal  ·  Analytics  ·  cTrader connection", {
+  s.addText("Accounts - Trade capture - Journal - Analytics - cTrader connection", {
     x: 0.55, y: 4.52, w: 8.9, h: 0.28, fontFace: F.head,
     fontSize: 12, bold: true, color: C.navy, margin: 0,
   });
@@ -650,7 +650,7 @@ if (missing.length) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 7 — MARKET OPPORTUNITY
+// 7 - MARKET OPPORTUNITY
 // ═══════════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -697,7 +697,7 @@ if (missing.length) {
     x: 0.65, y: 2.72, w: 8.4, h: 0.02,
     fill: { color: C.light }, line: { width: 0 },
   });
-  s.addText("A qualitative opportunity — no unverified market or traction figures.", {
+  s.addText("A qualitative opportunity - no unverified market or traction figures.", {
     x: 0.65, y: 4.55, w: 8.5, h: 0.3, fontFace: F.body,
     fontSize: 11, color: C.slate, italic: true, margin: 0,
   });
@@ -706,7 +706,7 @@ if (missing.length) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 8 — CONNECTIONS
+// 8 - CONNECTIONS
 // ═══════════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -738,7 +738,7 @@ if (missing.length) {
       fill: { color: C.light }, line: { width: 0 },
     });
   });
-  s.addText("Different roles. One more complete view of the trader’s process.", {
+  s.addText("Different roles. One more complete view of the trader's process.", {
     x: 0.7, y: 4.95, w: 8.6, h: 0.35, fontFace: F.body,
     fontSize: 14, color: C.slate, margin: 0,
   });
@@ -747,7 +747,7 @@ if (missing.length) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 9 — LIVE DEMO
+// 9 - LIVE DEMO
 // ═══════════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -762,7 +762,7 @@ if (missing.length) {
     line: { width: 0 },
   });
 
-  s.addText("Let’s see what happens\nbeyond the trade.", {
+  s.addText("Let's see what happens\nbeyond the trade.", {
     x: 0.6,
     y: 1.0,
     w: 8.5,
@@ -785,12 +785,12 @@ if (missing.length) {
     charSpacing: 1.5,
     margin: 0,
   });
-  addSpeakerNotes(s, "The next section is the real JUVO application, not a mock-up.", "Switch to the live app. Show dashboard, account, a trade record, journaling context, analytics and behavioral insights. Keep the walkthrough focused and use real data only.", "After the demo, explain the vision for helping traders develop greater self-awareness and discipline.", "3–5 minutes");
+  addSpeakerNotes(s, "The next section is the real JUVO application, not a mock-up.", "Switch to the live app. Show dashboard, account, a trade record, journaling context, analytics and behavioral insights. Keep the walkthrough focused and use real data only.", "After the demo, explain the vision for helping traders develop greater self-awareness and discipline.", "3-5 minutes");
   pageNum(s, 9, true);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 10 — THE VISION
+// 10 - THE VISION
 // ═══════════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -813,7 +813,7 @@ if (missing.length) {
     x: 5.35, y: 1.65, w: 2.0, h: 0.35, fontFace: F.head,
     fontSize: 13, bold: true, color: C.blue, margin: 0,
   });
-  s.addText("A more complete trading-development workspace — shaped by what traders actually need.", {
+  s.addText("A more complete trading-development workspace - shaped by what traders actually need.", {
     x: 5.35, y: 2.1, w: 3.75, h: 1.0, fontFace: F.body,
     fontSize: 16, color: C.dark, margin: 0,
   });
@@ -821,12 +821,12 @@ if (missing.length) {
     x: 0.65, y: 4.4, w: 8.6, h: 0.4, fontFace: F.head,
     fontSize: 15, bold: true, color: C.navy, margin: 0,
   });
-  addSpeakerNotes(s, "JUVO’s vision is to help traders improve through reflection, not promise trading outcomes.", "Share that the founder experienced the gap personally: P/L did not explain decisions or repeated mistakes. The future direction is to deepen the product based on trader needs; do not present future capabilities as already shipped.", "Invite the audience to experience the product and help shape it.", "45 seconds");
+  addSpeakerNotes(s, "JUVO's vision is to help traders improve through reflection, not promise trading outcomes.", "Share that the founder experienced the gap personally: P/L did not explain decisions or repeated mistakes. The future direction is to deepen the product based on trader needs; do not present future capabilities as already shipped.", "Invite the audience to experience the product and help shape it.", "45 seconds");
   pageNum(s, 10);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 11 — CALL TO ACTION
+// 11 - CALL TO ACTION
 // ═══════════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -841,7 +841,7 @@ if (missing.length) {
     line: { width: 0 },
   });
 
-  s.addText("Don’t just hear about JUVO.\nExperience it.", {
+  s.addText("Don't just hear about JUVO.\nExperience it.", {
     x: 0.55,
     y: 0.72,
     w: 5.75,
@@ -879,7 +879,7 @@ if (missing.length) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 12 — CLOSING
+// 12 - CLOSING
 // ═══════════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -892,15 +892,15 @@ if (missing.length) {
     x: 0.65, y: 1.8, w: 8.8, h: 0.75, fontFace: F.head,
     fontSize: 42, bold: true, color: C.white, charSpacing: 3, margin: 0,
   });
-  s.addText("Don’t just trade. Understand your trading.", {
+  s.addText("Don't just trade. Understand your trading.", {
     x: 0.65, y: 2.8, w: 8.8, h: 0.45, fontFace: F.head,
     fontSize: 21, bold: true, color: "93C5FD", margin: 0,
   });
-  s.addText("The missing piece of every trader’s story.", {
+  s.addText("The missing piece of every trader's story.", {
     x: 0.65, y: 3.45, w: 8.8, h: 0.4, fontFace: F.body,
     fontSize: 16, color: C.light, margin: 0,
   });
-  addSpeakerNotes(s, "Leave the audience with JUVO’s core promise.", "Pause after the final line. Invite follow-up conversations with interested traders.", "End.", "10 seconds");
+  addSpeakerNotes(s, "Leave the audience with JUVO's core promise.", "Pause after the final line. Invite follow-up conversations with interested traders.", "End.", "10 seconds");
   pageNum(s, 12, true);
 }
 

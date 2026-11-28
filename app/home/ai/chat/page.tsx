@@ -802,7 +802,7 @@ export default function JuvoAIChatPage() {
                     onKeyDown={handleComposerKeyDown}
                     placeholder={
                       canAskJournal
-                        ? "Ask about your process â€” \\ attaches journals"
+                        ? "Ask about your process - \\ attaches journals"
                         : "Ask about your process, not the next setup"
                     }
                   />

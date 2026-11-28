@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     q: "How does Juvo AI work?",
-    a: "Chat and end-of-day reviews use your recent journals as context. Juvo AI coaches process from what you have already logged — no buy or sell signals.",
+    a: "Chat and end-of-day reviews use your recent journals as context. Juvo AI coaches process from what you have already logged - no buy or sell signals.",
   },
 ];
 

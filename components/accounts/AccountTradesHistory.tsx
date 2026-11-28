@@ -35,11 +35,11 @@ function TradeRow({
     <div className="flex min-w-0 items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2 text-sm dark:bg-white/[0.04]">
       <div className="min-w-0">
         <p className="truncate font-semibold text-slate-950 dark:text-white">
-          {trade.symbol} · {trade.direction}
+          {trade.symbol} - {trade.direction}
         </p>
         <p className="truncate text-xs text-slate-500 dark:text-slate-400">
           {trade.status}
-          {trade.session ? ` · ${trade.session}` : ""}
+          {trade.session ? ` - ${trade.session}` : ""}
         </p>
       </div>
       <p

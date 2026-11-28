@@ -29,7 +29,7 @@ const plans = [
     name: "Pro",
     price: "NGN 19,937",
     cadence: "/ mo",
-    blurb: "When the notes need a second reader — insights and Juvo AI.",
+    blurb: "When the notes need a second reader - insights and Juvo AI.",
     features: [
       "Everything in Free",
       "Behavioural insights",
@@ -44,7 +44,7 @@ const plans = [
     name: "Super",
     price: "NGN 39,887",
     cadence: "/ mo",
-    blurb: "For the desk that already journals — reviews, sync, extra room.",
+    blurb: "For the desk that already journals - reviews, sync, extra room.",
     features: [
       "Everything in Pro",
       "Unlimited reviews",

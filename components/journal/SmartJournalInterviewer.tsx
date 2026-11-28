@@ -99,7 +99,7 @@ export default function SmartJournalInterviewer({
               Optional reflection
             </p>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Juvo can ask 1â€“2 follow-ups from what you already wrote.
+              Juvo can ask 1-2 follow-ups from what you already wrote.
             </p>
           </div>
         </div>

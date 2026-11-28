@@ -273,7 +273,7 @@ export default function CommandPalette() {
                     run(filtered[active]);
                   }
                 }}
-                placeholder="Search pages and actions…"
+                placeholder="Search pages and actions..."
                 className="h-12 w-full bg-transparent text-sm text-slate-950 outline-none placeholder:text-slate-400 dark:text-white"
               />
               <kbd className="hidden rounded border border-border px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 sm:inline">
@@ -322,7 +322,7 @@ export default function CommandPalette() {
               )}
             </div>
             <div className="border-t border-border px-3 py-2 text-[11px] text-slate-400">
-              Navigate with ↑ ↓ · Open with Enter · Toggle with Ctrl/⌘ K or /
+              Navigate with ↑ ↓ - Open with Enter - Toggle with Ctrl/⌘ K or /
             </div>
           </motion.div>
         </motion.div>

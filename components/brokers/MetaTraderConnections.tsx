@@ -39,7 +39,7 @@ const setupSteps = [
   },
   {
     title: "Allow WebRequest",
-    body: "In MT5 Options â†’ Expert Advisors, allow WebRequest for the server address below.",
+    body: "In MT5 Options -> Expert Advisors, allow WebRequest for the server address below.",
   },
   {
     title: "Attach EA",
@@ -385,7 +385,7 @@ export default function MetaTraderConnections() {
                       connection.accountCurrency,
                     ]
                       .filter(Boolean)
-                      .join(" · ")}
+                      .join(" - ")}
                   </p>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     {connection.lastSyncedAt
@@ -431,7 +431,7 @@ export default function MetaTraderConnections() {
                     <SlideToConfirm
                       tone="danger"
                       label="Slide to disconnect"
-                      confirmLabel="Disconnecting…"
+                      confirmLabel="Disconnecting..."
                       disabled={!!busy}
                       className="w-full"
                       onConfirm={() => manage(connection, "disconnect")}

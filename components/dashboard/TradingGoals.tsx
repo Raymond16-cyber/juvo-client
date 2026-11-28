@@ -71,7 +71,7 @@ export default function TradingGoals({ goals = [] }: TradingGoalsProps) {
           })
         ) : (
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Set process goals — risk cap, journal streak, A+ setups only — instead of P/L targets.
+            Set process goals - risk cap, journal streak, A+ setups only - instead of P/L targets.
           </p>
         )}
       </div>

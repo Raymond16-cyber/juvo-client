@@ -271,7 +271,7 @@ export default function SubscriptionsPage() {
                 overview?.current?.status || authUser?.subscription?.status,
               )}
               {overview?.current?.expiresAt
-                ? ` Â· Access until ${formatDate(overview.current.expiresAt, { month: "short", day: "numeric", year: "numeric" })}`
+                ? ` - Access until ${formatDate(overview.current.expiresAt, { month: "short", day: "numeric", year: "numeric" })}`
                 : ""}
             </p>
           </div>
@@ -442,7 +442,7 @@ export default function SubscriptionsPage() {
             {activeSubscription ? (
               <div className="mt-3 border-t border-slate-200 py-4 dark:border-white/10">
                 <p className="text-sm font-medium text-slate-950 dark:text-white">
-                  {planDetails[activeSubscription.plan].name} Â·{" "}
+                  {planDetails[activeSubscription.plan].name}  - {" "}
                   {statusLabel(activeSubscription.status)}
                 </p>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -492,7 +492,7 @@ export default function SubscriptionsPage() {
             {overview?.payments.length ? (
               <div className="mt-3">
                 <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
-                  {overview.payments.length} payments · 5 per page
+                  {overview.payments.length} payments - 5 per page
                 </p>
                 <PaginatedCollection
                   items={overview.payments}
@@ -503,7 +503,7 @@ export default function SubscriptionsPage() {
                     <div className="flex min-w-0 items-center justify-between gap-3 py-2.5 text-sm">
                       <div className="min-w-0">
                         <p className="truncate font-medium text-slate-950 dark:text-white">
-                          {planDetails[payment.plan].name} ·{" "}
+                          {planDetails[payment.plan].name}  - {" "}
                           {money(payment.expectedAmount, payment.currency)}
                         </p>
                         <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -563,7 +563,7 @@ export default function SubscriptionsPage() {
               >
                 <div className="min-w-0">
                   <p className="truncate font-medium text-slate-950 dark:text-white">
-                    {planDetails[payment.plan].name} Â·{" "}
+                    {planDetails[payment.plan].name}  - {" "}
                     {money(payment.expectedAmount, payment.currency)}
                   </p>
                   <p className="text-xs text-slate-500 dark:text-slate-400">

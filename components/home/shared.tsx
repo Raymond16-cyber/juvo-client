@@ -92,7 +92,7 @@ export function AppChrome({
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
         </div>
         <p className="truncate text-[11px] font-medium uppercase tracking-[0.18em] text-slate-500">
-          JUVO Â· {title}
+          JUVO - {title}
         </p>
       </div>
 

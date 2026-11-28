@@ -200,7 +200,7 @@ export default function NoTradeDayModal({
             <form className="space-y-4 px-5 py-5" onSubmit={handleSubmit}>
               {loading ? (
                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                  Checking today's statusâ€¦
+                  Checking today's status...
                 </p>
               ) : (
                 <>
@@ -291,7 +291,7 @@ export default function NoTradeDayModal({
                   <SlideToConfirm
                     tone="danger"
                     label="Slide to lift no-trade lock"
-                    confirmLabel="Releasing lock…"
+                    confirmLabel="Releasing lock..."
                     disabled={loading || saving || lifting}
                     onConfirm={async () => {
                       setLifting(true);

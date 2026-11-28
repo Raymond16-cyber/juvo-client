@@ -193,7 +193,7 @@ function ResetPasswordForm({
           </p>
           <ul className="space-y-1">
             <li className={password.length >= 6 ? "text-emerald-600 dark:text-emerald-400" : ""}>
-              • At least 6 characters
+              - At least 6 characters
             </li>
             <li
               className={
@@ -202,7 +202,7 @@ function ResetPasswordForm({
                   : ""
               }
             >
-              • Passwords must match
+              - Passwords must match
             </li>
           </ul>
         </div>

@@ -17,7 +17,7 @@ const steps = [
     title: "Trade",
     line: "Juvo stays off the chart. You take the session.",
     detail:
-      "No overlay, no ‘signal of the day.’ When you’re done, you come back here — that’s the product.",
+      "No overlay, no 'signal of the day.' When you're done, you come back here - that's the product.",
     chrome: "dashboard",
     chromeTitle: "Dashboard",
   },
@@ -57,7 +57,7 @@ function StepVisual({ index }: { index: number }) {
         <div className="flex items-center justify-between rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3">
           <div>
             <p className="text-[10px] uppercase tracking-[0.16em] text-slate-500">Live session</p>
-            <p className="mt-1 font-semibold text-white">XAUUSD · long</p>
+            <p className="mt-1 font-semibold text-white">XAUUSD - long</p>
           </div>
           <p className="text-sm font-semibold text-emerald-300">+0.6R</p>
         </div>
@@ -84,7 +84,7 @@ function StepVisual({ index }: { index: number }) {
         <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
           <p className="text-[10px] uppercase tracking-[0.16em] text-primary/80">Pre-market</p>
           <p className="mt-2 text-sm leading-6 text-slate-300">
-            If gold already ran, I do not chase. One attempt. Then I’m done.
+            If gold already ran, I do not chase. One attempt. Then I'm done.
           </p>
         </div>
         <div className="flex flex-wrap gap-2 text-[11px] text-slate-300">
@@ -121,7 +121,7 @@ function StepVisual({ index }: { index: number }) {
                 mark === "" && "bg-white/5 text-slate-600",
               )}
             >
-              {mark || "·"}
+              {mark || " - "}
             </div>
           ))}
         </div>
@@ -163,7 +163,7 @@ export default function HowItWorks() {
             <span className="block text-slate-500 dark:text-slate-300">Same loop every session.</span>
           </>
         }
-        description="Trade. Write what actually happened. Look at the week. Change one rule. That’s the whole product."
+        description="Trade. Write what actually happened. Look at the week. Change one rule. That's the whole product."
       />
 
       <div

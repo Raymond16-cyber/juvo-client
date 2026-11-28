@@ -76,7 +76,7 @@ export default function QuickActions({
       <div className="mt-3 space-y-2">
         <SlideToConfirm
           label={`Slide to ${primaryJournalLabel.toLowerCase()}`}
-          confirmLabel={`Opening ${primaryJournalLabel}…`}
+          confirmLabel={`Opening ${primaryJournalLabel}...`}
           onConfirm={openMyDay}
           disabled={isLoadingJournalStatus}
         />

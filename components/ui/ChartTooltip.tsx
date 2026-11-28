@@ -33,7 +33,7 @@ export default function ChartTooltip({
   const numeric = Number(primary?.value ?? 0);
   const display =
     formatValue?.(numeric) ??
-    (Number.isFinite(numeric) ? formatMoney(numeric, currency) : String(primary?.value ?? "—"));
+    (Number.isFinite(numeric) ? formatMoney(numeric, currency) : String(primary?.value ?? " - "));
 
   return (
     <div className="min-w-[9.5rem] rounded-control border border-border bg-card px-3 py-2.5 shadow-juvo">
@@ -55,7 +55,7 @@ export default function ChartTooltip({
               formatValue?.(value) ??
               (Number.isFinite(value)
                 ? formatMoney(value, currency)
-                : String(item.value ?? "—"));
+                : String(item.value ?? " - "));
             return (
               <div
                 key={String(item.dataKey ?? item.name)}

@@ -2,7 +2,7 @@
  * Central registry for marketing cinematic backgrounds.
  *
  * Served from /public for stable URLs. Source masters live in
- * `assets/videos/` — copy/encode into public when replacing clips.
+ * `assets/videos/` - copy/encode into public when replacing clips.
  *
  * Outstanding assets (not yet supplied):
  * - juvo-analytics.mp4 / .webm + juvo-analytics-poster.webp
@@ -32,7 +32,7 @@ export type CinematicVideoAsset = {
 export const cinematicVideos: Record<CinematicVideoId, CinematicVideoAsset> = {
   hero: {
     id: "hero",
-    label: "Hero — night trading desk",
+    label: "Hero - night trading desk",
     section: "Hero (#top)",
     available: true,
     mp4: "/videos/juvo-hero.mp4",
@@ -45,7 +45,7 @@ export const cinematicVideos: Record<CinematicVideoId, CinematicVideoAsset> = {
   },
   behaviour: {
     id: "behaviour",
-    label: "Behavioural insights — review & reflection",
+    label: "Behavioural insights - review & reflection",
     section: "Behavioral insights (#insights)",
     available: true,
     mp4: "/videos/juvo-behaviour.mp4",
@@ -58,7 +58,7 @@ export const cinematicVideos: Record<CinematicVideoId, CinematicVideoAsset> = {
   },
   analytics: {
     id: "analytics",
-    label: "Analytics — charts & measurement",
+    label: "Analytics - charts & measurement",
     section: "Analytics (#analytics)",
     available: false,
     poster: "/images/video-posters/juvo-analytics-poster.webp",
@@ -68,7 +68,7 @@ export const cinematicVideos: Record<CinematicVideoId, CinematicVideoAsset> = {
   },
   ai: {
     id: "ai",
-    label: "JUVO AI — focused workstation",
+    label: "JUVO AI - focused workstation",
     section: "JUVO AI (when section ships)",
     available: false,
     poster: "/images/video-posters/juvo-ai-poster.webp",

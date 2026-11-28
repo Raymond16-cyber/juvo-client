@@ -220,7 +220,7 @@ export default function TradeScreenshotReview({
 
   const fileLabel = useMemo(() => {
     if (!selectedFile) return "Choose a JPEG, PNG, or WebP chart screenshot up to 5 MB.";
-    return `${selectedFile.name} · ${(selectedFile.size / (1024 * 1024)).toFixed(2)} MB`;
+    return `${selectedFile.name} - ${(selectedFile.size / (1024 * 1024)).toFixed(2)} MB`;
   }, [selectedFile]);
 
   const handleFileInput = (event: ChangeEvent<HTMLInputElement>) => {
@@ -232,7 +232,7 @@ export default function TradeScreenshotReview({
   if (accessLoading) {
     return (
       <div className="rounded-2xl border border-dashed border-slate-200 px-4 py-3 text-sm text-slate-500 dark:border-white/10 dark:text-slate-400">
-        Checking JUVO AI access…
+        Checking JUVO AI access...
       </div>
     );
   }
@@ -324,14 +324,14 @@ export default function TradeScreenshotReview({
             onClick={onRequestReview}
           >
             <Sparkles size={14} />
-            {analyzing ? "Analyzing…" : "Run AI review"}
+            {analyzing ? "Analyzing..." : "Run AI review"}
           </Button>
         ) : null}
       </div>
 
       {analyzing ? (
         <p className="text-sm text-slate-600 dark:text-slate-300">
-          Uploading screenshot and generating the review…
+          Uploading screenshot and generating the review...
         </p>
       ) : null}
       {error ? (

@@ -314,7 +314,7 @@ export default function MyDayWorkflow({
       setPanel(status.data.hasJournalToday ? "trade" : "start");
       setSuccessMessage(
         status.data.hasJournalToday
-          ? "New account ready. Today's journal stays open â€” keep logging trades."
+          ? "New account ready. Today's journal stays open - keep logging trades."
           : "Trading account created. You can start today's journal.",
       );
       onJournalUpdated?.();
@@ -630,9 +630,9 @@ export default function MyDayWorkflow({
                       value={account._id}
                       disabled={!inPlay}
                     >
-                      {account.accountName} - {account.broker} Â·{" "}
+                      {account.accountName} - {account.broker}  - {" "}
                       {account.accountCurrency || account.currency}
-                      {inPlay ? "" : ` Â· ${getAccountStatusLabel(account)}`}
+                      {inPlay ? "" : ` - ${getAccountStatusLabel(account)}`}
                     </option>
                   );
                 })}
@@ -1017,9 +1017,9 @@ export default function MyDayWorkflow({
 
       <div className="mt-5 border-t border-slate-200 pt-4 text-sm text-slate-500 dark:border-white/10 dark:text-slate-400">
         {journalStatus?.noTradeDay?.isActive
-          ? "No-trade day active â€” trades locked."
+          ? "No-trade day active - trades locked."
           : journalStatus?.journalingStatus === "no_trade_day"
-            ? "No-trade day logged âœ“"
+            ? "No-trade day logged."
             : hasJournalToday
               ? `${journal?.tradesCount || 0} trade${journal?.tradesCount === 1 ? "" : "s"} logged today.`
               : accounts.length

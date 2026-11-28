@@ -154,7 +154,7 @@ export default function AnalyticsPage() {
       label: "Best session",
       value: summary?.bestSession?.session || "None yet",
       caption: summary?.bestSession
-        ? `${formatMoney(summary.bestSession.pnl, currency)} · ${summary.bestSession.winRate}% win`
+        ? `${formatMoney(summary.bestSession.pnl, currency)} - ${summary.bestSession.winRate}% win`
         : "Add session tags to trades",
       tone: summary?.bestSession ? pnlClass(summary.bestSession.pnl) : undefined,
       icon: Activity,
@@ -182,7 +182,7 @@ export default function AnalyticsPage() {
                 <option value={ALL_ACCOUNTS}>All accounts</option>
                 {accounts.map((account) => (
                   <option key={account._id} value={account._id}>
-                    {account.accountName} · {account.accountCurrency || account.currency}
+                    {account.accountName} - {account.accountCurrency || account.currency}
                   </option>
                 ))}
               </select>
@@ -269,8 +269,8 @@ export default function AnalyticsPage() {
                         {bucket} sessions
                       </p>
                       <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                        Win rate {formatNumber(item?.winRate || 0, 1)}% · avg R{" "}
-                        {item?.avgRr == null ? "n/a" : formatNumber(item.avgRr, 2)} ·
+                        Win rate {formatNumber(item?.winRate || 0, 1)}% - avg R{" "}
+                        {item?.avgRr == null ? "n/a" : formatNumber(item.avgRr, 2)}  - 
                         avg P/L{" "}
                         {item?.avgPnl == null
                           ? "n/a"
@@ -288,7 +288,7 @@ export default function AnalyticsPage() {
                   <ul className="mt-2 space-y-1 text-sm text-slate-600 dark:text-slate-300">
                     {data.planCompliance.mostViolatedRules.map((rule) => (
                       <li key={rule.rule}>
-                        {rule.rule} · {rule.count}
+                        {rule.rule} - {rule.count}
                       </li>
                     ))}
                   </ul>
@@ -384,7 +384,7 @@ export default function AnalyticsPage() {
                   <StatRow
                     key={item.session}
                     label={item.session}
-                    meta={`${item.trades} trades · ${item.winRate}% win`}
+                    meta={`${item.trades} trades - ${item.winRate}% win`}
                     value={formatMoney(item.pnl, currency)}
                     tone={pnlClass(item.pnl)}
                   />
@@ -411,7 +411,7 @@ export default function AnalyticsPage() {
                   <StatRow
                     key={item.symbol}
                     label={item.symbol}
-                    meta={`${item.trades} trades · ${item.winRate}% win`}
+                    meta={`${item.trades} trades - ${item.winRate}% win`}
                     value={formatMoney(item.pnl, currency)}
                     tone={pnlClass(item.pnl)}
                   />
@@ -441,7 +441,7 @@ export default function AnalyticsPage() {
                   <StatRow
                     key={account._id}
                     label={account.accountName}
-                    meta={`${account.broker} · ${account.accountCurrency || account.currency} · ${account.status || "Active"}`}
+                    meta={`${account.broker} - ${account.accountCurrency || account.currency} - ${account.status || "Active"}`}
                     value={`${formatNumber(account.tradesCount || 0, 0)} trades`}
                     tone="text-slate-950 dark:text-white"
                   />

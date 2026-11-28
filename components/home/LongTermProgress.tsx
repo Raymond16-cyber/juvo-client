@@ -15,7 +15,7 @@ const chapters = [
   {
     when: "Month 1",
     title: "You start writing it down",
-    body: "The journal feels slow. You do it anyway. Most of the value is noticing how often you ‘just knew’ — and were wrong.",
+    body: "The journal feels slow. You do it anyway. Most of the value is noticing how often you 'just knew' - and were wrong.",
     discipline: 41,
     revenge: 6,
     plan: 4,
@@ -23,7 +23,7 @@ const chapters = [
   {
     when: "Month 3",
     title: "The leak gets a name",
-    body: "Gold after a stop. NY size. Skipped notes on Fridays. You can point at it instead of calling the week ‘unlucky’.",
+    body: "Gold after a stop. NY size. Skipped notes on Fridays. You can point at it instead of calling the week 'unlucky'.",
     discipline: 63,
     revenge: 3,
     plan: 6,
@@ -31,14 +31,14 @@ const chapters = [
   {
     when: "Month 6",
     title: "Fewer trades. Same account.",
-    body: "The plan is shorter. Two attempts, then you’re done. P/L is noisier than the calendar — the calendar is the honest one.",
+    body: "The plan is shorter. Two attempts, then you're done. P/L is noisier than the calendar - the calendar is the honest one.",
     discipline: 78,
     revenge: 1,
     plan: 8,
   },
   {
     when: "Month 12",
-    title: "The journal is boring. That’s the point.",
+    title: "The journal is boring. That's the point.",
     body: "No new system. A year of sessions you can actually read. Discipline is the score you keep when the equity curve is quiet.",
     discipline: 86,
     revenge: 0,

@@ -18,4 +18,4 @@ Posters: `public/images/video-posters/juvo-*-poster.webp`
 | `juvo-analytics.mp4` (+ `.webm` + poster) | Analytics (`#analytics`) | Charts / performance desk. Keep product UI as the star. |
 | `juvo-ai.mp4` (+ `.webm` + poster) | Future JUVO AI marketing block | Dark workstation / laptop. No holograms or robots. |
 
-After adding masters under `assets/videos/`, encode into this folder (720p, ~6–12s, muted-friendly loop) and set `available: true` in `constants/cinematic-videos.ts`.
+After adding masters under `assets/videos/`, encode into this folder (720p, ~6-12s, muted-friendly loop) and set `available: true` in `constants/cinematic-videos.ts`.

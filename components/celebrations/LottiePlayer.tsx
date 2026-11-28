@@ -13,7 +13,7 @@ type LottiePlayerProps = {
   autoplay?: boolean;
   /** Marker name that should fire `onBurst` (from the Lottie file). */
   burstMarker?: string;
-  /** Fallback progress (0–1) if markers are unavailable. */
+  /** Fallback progress (0-1) if markers are unavailable. */
   burstAt?: number;
   onBurst?: () => void;
   onComplete?: () => void;

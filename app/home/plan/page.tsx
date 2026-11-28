@@ -435,13 +435,13 @@ export default function TradingPlanPage() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-                    Active plan · v{activePlan.version || 1}
+                    Active plan - v{activePlan.version || 1}
                   </p>
                   <h2 className="mt-1 text-xl font-semibold text-slate-950 dark:text-white">
                     {activePlan.name}
                   </h2>
                   <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    {accountLabel(activePlan)} · effective{" "}
+                    {accountLabel(activePlan)} - effective{" "}
                     {new Date(activePlan.validFrom).toLocaleString()}
                   </p>
                 </div>
@@ -594,7 +594,7 @@ export default function TradingPlanPage() {
                                   ? "Commitment"
                                   : "Rule"}
                                 {rule.modifiedAt
-                                  ? ` · updated ${new Date(rule.modifiedAt).toLocaleDateString()}`
+                                  ? ` - updated ${new Date(rule.modifiedAt).toLocaleDateString()}`
                                   : ""}
                               </p>
                             </div>
@@ -715,7 +715,7 @@ export default function TradingPlanPage() {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="font-semibold text-slate-950 dark:text-white">
-                          v{version.version || 1} · {version.status}
+                          v{version.version || 1} - {version.status}
                         </p>
                         <p className="text-slate-500 dark:text-slate-400">
                           {new Date(version.validFrom).toLocaleString()} →{" "}

@@ -212,7 +212,7 @@ export default function VoiceNoteTextarea({
               <Mic size={14} />
             )}
             {isTranscribing
-              ? "Transcribing…"
+              ? "Transcribing..."
               : isRecording
                 ? "Stop"
                 : "Speak"}
@@ -240,7 +240,7 @@ export default function VoiceNoteTextarea({
               <Mic size={14} />
             )}
             {isTranscribing
-              ? "Transcribing…"
+              ? "Transcribing..."
               : isRecording
                 ? "Stop"
                 : "Speak"}
@@ -264,12 +264,12 @@ export default function VoiceNoteTextarea({
 
       {isRecording ? (
         <p className="text-xs text-rose-600 dark:text-rose-300" aria-live="polite">
-          Listening… speak naturally, then stop when finished.
+          Listening... speak naturally, then stop when finished.
         </p>
       ) : null}
       {isTranscribing ? (
         <p className="text-xs text-slate-500 dark:text-slate-400" aria-live="polite">
-          Turning your voice note into clear text…
+          Turning your voice note into clear text...
         </p>
       ) : null}
       {helperText && !error && !isRecording && !isTranscribing ? (

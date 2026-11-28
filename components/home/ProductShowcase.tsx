@@ -28,21 +28,21 @@ const views = [
     icon: CalendarDays,
     label: "Calendar",
     title: "The month, without the story you tell yourself.",
-    body: "Green is a logged day. Red is a logged day. Empty is the day you skipped the journal — which is usually the day worth looking at.",
+    body: "Green is a logged day. Red is a logged day. Empty is the day you skipped the journal - which is usually the day worth looking at.",
   },
   {
     id: "journal",
     icon: LineChart,
     label: "Journal",
     title: "Write it before the memory gets kind.",
-    body: "Bias, confidence, the trade, whether the plan survived. Same fields you fill after a session — not a recap you dress up later.",
+    body: "Bias, confidence, the trade, whether the plan survived. Same fields you fill after a session - not a recap you dress up later.",
   },
   {
     id: "insights",
     icon: Sparkles,
     label: "Insights",
     title: "The leak has a name. It shows up more than once.",
-    body: "FOMO, revenge, size-up after a loss. Juvo tags it from the notes, so you stop calling it ‘just one more scalp’.",
+    body: "FOMO, revenge, size-up after a loss. Juvo tags it from the notes, so you stop calling it 'just one more scalp'.",
   },
   {
     id: "analytics",
@@ -101,7 +101,7 @@ function CalendarMock({ reduce }: { reduce: boolean }) {
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-white">September 2026</p>
-          <p className="text-xs text-slate-500">Funded · XAU account</p>
+          <p className="text-xs text-slate-500">Funded - XAU account</p>
         </div>
         <p className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-200">
           +$1,012
@@ -144,7 +144,7 @@ function CalendarMock({ reduce }: { reduce: boolean }) {
                 {cell.day ?? ""}
               </span>
               <span className="text-[9px] font-semibold leading-none sm:text-[10px]">
-                {cell.pnl ?? (cell.day ? "—" : "")}
+                {cell.pnl ?? (cell.day ? " - " : "")}
               </span>
             </motion.div>
           );
@@ -182,9 +182,9 @@ function JournalMock() {
         </p>
         <p className="mt-2 text-sm leading-6 text-slate-300">
           London only. No chase if gold already ran 80 pips. If I get stopped,
-          I am done — not “one more to make it back.”
+          I am done - not "one more to make it back."
         </p>
-        <p className="mt-3 text-xs text-slate-500">Confidence before · 7/10</p>
+        <p className="mt-3 text-xs text-slate-500">Confidence before - 7/10</p>
       </div>
 
       <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/8 bg-[#0b1425] p-3 sm:p-4">
@@ -194,7 +194,7 @@ function JournalMock() {
             <span className="rounded-full bg-emerald-400/10 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
               Closed
             </span>
-            <span className="text-[11px] text-slate-500">long · London</span>
+            <span className="text-[11px] text-slate-500">long - London</span>
           </div>
           <p className="mt-1 truncate text-xs text-slate-400">
             Waited for the retest. Size stayed at 0.7%.
@@ -381,7 +381,7 @@ export default function ProductShowcase() {
             <span className="block text-slate-500 dark:text-slate-300">after you close the charts.</span>
           </>
         }
-        description="Calendar, journal, insights, analytics — pulled from the actual workspace, not a pile of feature tiles."
+        description="Calendar, journal, insights, analytics - pulled from the actual workspace, not a pile of feature tiles."
       />
 
       <div

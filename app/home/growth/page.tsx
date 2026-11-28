@@ -115,7 +115,7 @@ export default function GrowthPage() {
     try {
       const response = await goalCoachService({ goalId, action: "plan" });
       const steps = response.data.steps?.length
-        ? `\n${response.data.steps.map((step) => `• ${step}`).join("\n")}`
+        ? `\n${response.data.steps.map((step) => `- ${step}`).join("\n")}`
         : "";
       setCoachByGoal((current) => ({
         ...current,
@@ -181,7 +181,7 @@ export default function GrowthPage() {
         <PageHeader
           eyebrow="Growth"
           title="Process goals"
-          description="Track discipline, journaling, and risk — not a monthly profit fantasy."
+          description="Track discipline, journaling, and risk - not a monthly profit fantasy."
         />
 
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,380px)]">
@@ -208,7 +208,7 @@ export default function GrowthPage() {
                             {goal.title}
                           </p>
                           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                            {goal.category} · {goal.priority} · {goal.status}
+                            {goal.category} - {goal.priority} - {goal.status}
                           </p>
                         </div>
                         <div className="flex flex-wrap gap-2">
@@ -256,7 +256,7 @@ export default function GrowthPage() {
                           >
                             <Sparkles size={14} />
                             {coachLoadingId === goal._id
-                              ? "Coaching…"
+                              ? "Coaching..."
                               : canUseGoalCoach
                                 ? "Goal coach"
                                 : "Unlock coach"}
@@ -281,7 +281,7 @@ export default function GrowthPage() {
                       {goal.progressSource === "reviewed_observations" ? (
                         <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                           {goal.currentValue} of {goal.targetValue} observations
-                          reviewed · tracking review activity, not behaviour
+                          reviewed - tracking review activity, not behaviour
                           improvement
                         </p>
                       ) : null}

@@ -152,7 +152,7 @@ export default function AchievementsPage() {
         <PageHeader
           eyebrow="General"
           title="Achievements"
-          description="Quiet milestones for process, consistency, and discipline — not vanity P&L."
+          description="Quiet milestones for process, consistency, and discipline - not vanity P&L."
           actions={
             <Button
               type="button"

@@ -51,7 +51,7 @@ export default function CommandPaletteTrigger({
     >
       <Search size={16} className="shrink-0 text-slate-400" />
       <span className="min-w-0 flex-1 truncate font-medium">
-        Search pages and actions…
+        Search pages and actions...
       </span>
       <kbd className="hidden shrink-0 items-center rounded border border-border bg-slate-50 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 sm:inline-flex dark:bg-white/[0.04] dark:text-slate-300">
         {shortcut}

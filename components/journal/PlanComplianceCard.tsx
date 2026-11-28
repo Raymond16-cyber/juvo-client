@@ -206,25 +206,42 @@ export default function PlanComplianceCard({
       {result ? (
         <div className="mt-4 space-y-3 text-sm">
           <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 dark:border-white/10 dark:bg-white/[0.03]">
-            <p className="font-semibold text-slate-950 dark:text-white">
-              Compliance{" "}
-              {typeof result.score === "number" ? `${result.score}%` : "n/a"}
-            </p>
-            <p className="mt-1 text-slate-500 dark:text-slate-400">
-              {result.counts?.followed || 0} followed ·{" "}
-              {result.counts?.violated || 0} violated ·{" "}
-              {result.counts?.unknown || 0} unverified ·{" "}
-              {result.counts?.needs_confirmation ||
+            {(() => {
+              const followed = result.counts?.followed || 0;
+              const violated = result.counts?.violated || 0;
+              const scored = followed + violated;
+              const unverified = result.counts?.unknown || 0;
+              const pending =
+                result.counts?.needs_confirmation ||
                 needsConfirmation.length ||
-                0}{" "}
-              need confirmation
-              {result.planVersion ? ` · plan v${result.planVersion}` : ""}
-            </p>
-            {result.methodology ? (
-              <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
-                {result.methodology}
-              </p>
-            ) : null}
+                0;
+              const summary =
+                scored > 0
+                  ? `${followed} of ${scored} checked rules followed`
+                  : pending > 0
+                    ? `${pending} rule${pending === 1 ? "" : "s"} still need your confirmation`
+                    : "No scored rules on this review yet";
+
+              return (
+                <>
+                  <p className="font-semibold text-slate-950 dark:text-white">
+                    {summary}
+                  </p>
+                  <p className="mt-1 text-slate-500 dark:text-slate-400">
+                    {violated > 0 ? `${violated} broken` : "None broken"}
+                    {unverified > 0 ? ` - ${unverified} could not be verified` : ""}
+                    {pending > 0 ? ` - ${pending} need confirmation` : ""}
+                    {result.planVersion
+                      ? ` - using plan version ${result.planVersion}`
+                      : ""}
+                  </p>
+                  <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
+                    Unverified and unconfirmed items are left out of this summary.
+                    They are not counted as breaks.
+                  </p>
+                </>
+              );
+            })()}
           </div>
 
           {result.interpretation ? (

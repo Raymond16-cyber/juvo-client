@@ -36,7 +36,7 @@ const STATUS_COPY: Record<
   },
   preparation_recorded: {
     title: "Preparation recorded",
-    body: "Pre-market notes are in. Stay selective — only take A+ setups.",
+    body: "Pre-market notes are in. Stay selective - only take A+ setups.",
     tone: "border-violet-200/70 bg-violet-50/60 dark:border-violet-400/20 dark:bg-violet-400/10",
   },
   trade_recorded: {

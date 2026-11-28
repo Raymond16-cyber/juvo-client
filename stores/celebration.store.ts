@@ -72,7 +72,7 @@ export const useCelebrationStore = create<CelebrationStore>((set, get) => ({
         title: achievement?.title || "Preview celebration",
         description:
           achievement?.description ||
-          "This is a preview of JUVO’s achievement celebration.",
+          "This is a preview of JUVO's achievement celebration.",
         tier:
           achievement?.tier ||
           (intensity === "grand"

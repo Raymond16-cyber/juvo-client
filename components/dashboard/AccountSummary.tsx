@@ -35,7 +35,7 @@ export default function AccountSummary({ account, livePnl = 0 }: AccountSummaryP
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-            {account ? `${account.accountName} · ${account.broker}` : "Primary account"}
+            {account ? `${account.accountName} - ${account.broker}` : "Primary account"}
           </p>
           <h2 className="mt-1.5 text-2xl font-semibold tracking-tight tabular-nums">
             {account
@@ -44,9 +44,9 @@ export default function AccountSummary({ account, livePnl = 0 }: AccountSummaryP
           </h2>
           {account ? (
             <p className="mt-1.5 text-xs font-medium text-slate-400">
-              {account.isActive ? "Active" : "Inactive"} · {status}
+              {account.isActive ? "Active" : "Inactive"} - {status}
               {typeof account.tradesCount === "number"
-                ? ` · ${account.tradesCount} trades`
+                ? ` - ${account.tradesCount} trades`
                 : ""}
             </p>
           ) : null}
@@ -62,17 +62,17 @@ export default function AccountSummary({ account, livePnl = 0 }: AccountSummaryP
             "Balance",
             account
               ? formatMoney(balance, account.accountCurrency || account.currency)
-              : "—",
+              : " - ",
             "text-white",
           ],
           [
             "Equity",
-            account ? formatMoney(equity, account.accountCurrency || account.currency) : "—",
+            account ? formatMoney(equity, account.accountCurrency || account.currency) : " - ",
             "text-white",
           ],
           [
             "Floating P/L",
-            account ? formatMoney(livePnl, account.accountCurrency || account.currency) : "—",
+            account ? formatMoney(livePnl, account.accountCurrency || account.currency) : " - ",
             pnlTone,
           ],
         ].map(([label, value, tone]) => (

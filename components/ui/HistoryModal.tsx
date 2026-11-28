@@ -131,7 +131,7 @@ export default function HistoryModal({
                 {loadingMore ? (
                   <div className="flex items-center justify-center gap-2 py-4 text-sm text-slate-500 dark:text-slate-400">
                     <LoaderCircle size={16} className="animate-spin" />
-                    Loading more…
+                    Loading more...
                   </div>
                 ) : null}
                 {!hasMore && !loadingMore ? (

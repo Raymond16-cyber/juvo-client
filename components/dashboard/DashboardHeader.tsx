@@ -81,7 +81,7 @@ export default function DashboardHeader({ onOpenMyDay }: DashboardHeaderProps) {
       <div className="min-w-0">
         <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
           Welcome back, {user?.fullName || "Trader"}
-          <span className="mx-2 text-slate-300 dark:text-slate-600">·</span>
+          <span className="mx-2 text-slate-300 dark:text-slate-600"> - </span>
           <span>{dateLabel}</span>
         </p>
         <div className="mt-1 flex flex-wrap items-center gap-3">

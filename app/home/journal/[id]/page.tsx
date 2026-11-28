@@ -184,7 +184,7 @@ export default function JournalDetailPage() {
 
   const accountName =
     journal?.tradingAccount && typeof journal.tradingAccount !== "string"
-      ? `${journal.tradingAccount.accountName} · ${journal.tradingAccount.broker}`
+      ? `${journal.tradingAccount.accountName} - ${journal.tradingAccount.broker}`
       : "Trading account";
   const accountStatus =
     journal?.tradingAccount && typeof journal.tradingAccount !== "string"
@@ -368,7 +368,7 @@ export default function JournalDetailPage() {
           title={journal ? formatDate(journal.journalDate) : "Session review"}
           description={
             journal
-              ? `${accountName}${accountStatus ? ` · ${accountStatus}` : ""} · ${journal.status} · ${journal.tradesCount || 0} trades`
+              ? `${accountName}${accountStatus ? ` - ${accountStatus}` : ""} - ${journal.status} - ${journal.tradesCount || 0} trades`
               : "Open a session to review psychology, execution, and Juvo feedback."
           }
           actions={
@@ -415,7 +415,7 @@ export default function JournalDetailPage() {
                   ],
                   ["Open", String(journal.openTrades || 0), ""],
                   ["Closed", String(journal.closedTrades || 0), ""],
-                  ["Discipline", `${journal.discipline?.score ?? "—"}`, ""],
+                  ["Discipline", `${journal.discipline?.score ?? " - "}`, ""],
                 ].map(([label, value, tone]) => (
                   <Card key={label} className="min-w-0 p-3 sm:p-4">
                     <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -460,20 +460,20 @@ export default function JournalDetailPage() {
                       <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
                         <div className="min-w-0 flex-1">
                           <p className="break-words text-base font-bold text-slate-950 dark:text-white">
-                            {trade.symbol} · {trade.direction}
+                            {trade.symbol} - {trade.direction}
                           </p>
                           <p className="juvo-break-words mt-1 text-sm text-slate-500 dark:text-slate-400">
-                            {trade.instrument} · {trade.session || "No session"}{" "}
-                            · {trade.status}
+                            {trade.instrument} - {trade.session || "No session"}{" "}
+                            - {trade.status}
                             {trade.tradingAccount &&
                             typeof trade.tradingAccount !== "string"
-                              ? ` · ${trade.tradingAccount.accountName}`
+                              ? ` - ${trade.tradingAccount.accountName}`
                               : ""}
                           </p>
                           <p className="juvo-break-words mt-2 text-sm text-slate-600 dark:text-slate-300">
-                            Entry {trade.entryPrice} · SL{" "}
-                            {trade.stopLoss ?? "N/A"} · TP{" "}
-                            {trade.takeProfit ?? "N/A"} · Size {trade.lotSize}
+                            Entry {trade.entryPrice} - SL{" "}
+                            {trade.stopLoss ?? "N/A"} - TP{" "}
+                            {trade.takeProfit ?? "N/A"} - Size {trade.lotSize}
                           </p>
                           {trade.notes ? (
                             <p className="juvo-break-words mt-2 text-sm text-slate-500 dark:text-slate-400">
@@ -612,7 +612,7 @@ export default function JournalDetailPage() {
                         disabled={isLoading || analyzingScreenshot}
                       >
                         {analyzingScreenshot
-                          ? "Saving and reviewing…"
+                          ? "Saving and reviewing..."
                           : "Save close"}
                       </Button>
                     </div>

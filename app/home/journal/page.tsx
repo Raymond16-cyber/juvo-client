@@ -365,7 +365,7 @@ export default function JournalPage() {
                   {journalPagination?.total
                     ? `${journalPagination.total} sessions`
                     : `${journals.length} loaded`}{" "}
-                  · newest first · {JOURNALS_PER_PAGE} per page
+                  - newest first - {JOURNALS_PER_PAGE} per page
                 </p>
               </div>
               <div className="flex items-center justify-end gap-2 text-sm text-slate-500 dark:text-slate-400">
@@ -476,9 +476,9 @@ export default function JournalPage() {
                           value={account._id}
                           disabled={!inPlay}
                         >
-                          {account.accountName} - {account.broker} ·{" "}
+                          {account.accountName} - {account.broker}  - {" "}
                           {account.accountCurrency || account.currency}
-                          {inPlay ? "" : ` · ${account.status}`}
+                          {inPlay ? "" : ` - ${account.status}`}
                         </option>
                       );
                     })}
@@ -688,7 +688,7 @@ function JournalRow({
           <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600 dark:text-slate-300">
             <span>{journal.tradesCount || 0} trades</span>
             <span>
-              {journal.openTrades} open · {journal.closedTrades} closed
+              {journal.openTrades} open - {journal.closedTrades} closed
             </span>
             <span
               className={

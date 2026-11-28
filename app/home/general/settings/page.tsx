@@ -379,7 +379,7 @@ export default function SettingsPage() {
 
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   <span className="rounded-md bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-white/10 dark:text-slate-200">
-                    {planLabel(plan)} · {statusLabel(planStatus)}
+                    {planLabel(plan)} - {statusLabel(planStatus)}
                   </span>
                   <span className="rounded-md bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-white/10 dark:text-slate-200">
                     {labelize(tradingStyle)}
@@ -610,10 +610,10 @@ export default function SettingsPage() {
                     title="Markets"
                     summary={
                       instruments.length
-                        ? `${instruments.length} selected · ${instruments
+                        ? `${instruments.length} selected - ${instruments
                             .slice(0, 3)
                             .map(labelize)
-                            .join(", ")}${instruments.length > 3 ? "…" : ""}`
+                            .join(", ")}${instruments.length > 3 ? "..." : ""}`
                         : "Choose the instruments you trade"
                     }
                     defaultOpen={instruments.length === 0}
@@ -628,10 +628,10 @@ export default function SettingsPage() {
                     title="Main challenges"
                     summary={
                       biggestChallenges.length
-                        ? `${biggestChallenges.length} selected · ${biggestChallenges
+                        ? `${biggestChallenges.length} selected - ${biggestChallenges
                             .slice(0, 2)
                             .map(labelize)
-                            .join(", ")}${biggestChallenges.length > 2 ? "…" : ""}`
+                            .join(", ")}${biggestChallenges.length > 2 ? "..." : ""}`
                         : "What you want JUVO to help with most"
                     }
                     defaultOpen={biggestChallenges.length === 0}
@@ -690,7 +690,7 @@ export default function SettingsPage() {
                     title="Journal reminders"
                     summary={
                       notificationsEnabled
-                        ? `On · daily at ${reminderTime}`
+                        ? `On - daily at ${reminderTime}`
                         : "Paused"
                     }
                     defaultOpen={false}
@@ -728,7 +728,7 @@ export default function SettingsPage() {
                       summary={
                         aiCheckinsEnabled
                           ? "Occasional Super coaching prompts when useful"
-                          : "Off — Juvo will not nudge with proactive AI questions"
+                          : "Off - Juvo will not nudge with proactive AI questions"
                       }
                       defaultOpen={false}
                     >
@@ -738,7 +738,7 @@ export default function SettingsPage() {
                         description={
                           aiCheckinsEnabled
                             ? "Occasional Super coaching prompts when useful"
-                            : "Off — Juvo will not nudge with proactive AI questions"
+                            : "Off - Juvo will not nudge with proactive AI questions"
                         }
                         checked={aiCheckinsEnabled}
                         onChange={(next) => {
@@ -753,7 +753,7 @@ export default function SettingsPage() {
                       />
                       {aiCheckinSaving ? (
                         <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                          Saving check-in preference…
+                          Saving check-in preference...
                         </p>
                       ) : null}
                     </ExpandableCard>
@@ -816,7 +816,7 @@ export default function SettingsPage() {
                     href="/home/general/subscriptions"
                     icon={CreditCard}
                     title="Manage subscription"
-                    body={`${planLabel(plan)} plan Ã‚Â· ${statusLabel(planStatus)}. Upgrade, renew, or open billing.`}
+                    body={`${planLabel(plan)} plan - ${statusLabel(planStatus)}. Upgrade, renew, or open billing.`}
                   />
                   <LinkCard
                     href="/home/ai/chat"

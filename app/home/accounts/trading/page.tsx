@@ -235,11 +235,11 @@ export default function TradingAccountsPage() {
                                 {account.accountName}
                               </p>
                               <p className="text-xs text-slate-500 dark:text-slate-400">
-                                {account.broker} · {account.platform || "Broker"} ·{" "}
+                                {account.broker} - {account.platform || "Broker"}  - {" "}
                                 {account.status || "Active"}
                               </p>
                               <p className="text-sm tabular-nums text-slate-700 dark:text-slate-200">
-                                Equity {formatMoney(account.currentEquity, currency)} · Est. P/L{" "}
+                                Equity {formatMoney(account.currentEquity, currency)} - Est. P/L{" "}
                                 {formatMoney(pnl, currency)}
                               </p>
                               <p className="text-xs text-slate-500">
@@ -253,7 +253,7 @@ export default function TradingAccountsPage() {
                               {account.accountName}
                             </p>
                             <p className="juvo-break-words mt-0.5 text-sm text-slate-500 dark:text-slate-400">
-                              {account.platform || "Broker"} — {account.broker} ·{" "}
+                              {account.platform || "Broker"} - {account.broker}  - {" "}
                               {account.accountType}
                             </p>
                             <div className="mt-2">
@@ -264,7 +264,7 @@ export default function TradingAccountsPage() {
                               {account.profitTarget > 0
                                 ? `${account.profitTarget}%`
                                 : "Not set"}
-                              {" · "}
+                              {" - "}
                               Max drawdown:{" "}
                               {account.maxDrawnDown > 0
                                 ? `${account.maxDrawnDown}%`
@@ -630,7 +630,7 @@ function ArchivedAccountCard({
             </span>
           </div>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
-            {account.broker} · {account.platform} · {account.accountType}
+            {account.broker} - {account.platform} - {account.accountType}
           </p>
         </div>
         <Button

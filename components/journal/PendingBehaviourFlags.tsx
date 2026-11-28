@@ -92,7 +92,7 @@ export default function PendingBehaviourFlags({
                   {flag.symbol ? (
                     <span className="text-xs text-slate-500 dark:text-slate-400">
                       {flag.symbol}
-                      {flag.direction ? ` · ${flag.direction}` : ""}
+                      {flag.direction ? ` - ${flag.direction}` : ""}
                     </span>
                   ) : null}
                 </div>

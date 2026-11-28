@@ -155,7 +155,7 @@ export default function InsightsPage() {
               </p>
             </div>
             <span className="text-xs text-slate-500 dark:text-slate-400">
-              {reports?.dataAvailability.trades ?? 0} trades ·{" "}
+              {reports?.dataAvailability.trades ?? 0} trades  - {" "}
               {reports?.dataAvailability.journals ?? 0} journals in period
             </span>
           </div>
@@ -179,7 +179,7 @@ export default function InsightsPage() {
                 </h3>
                 <p className="text-sm font-medium text-emerald-800 dark:text-emerald-200">
                   {reports.documentedAdherence.currentPeriod} sessions this
-                  period · {reports.documentedAdherence.comparisonPeriod} in
+                  period - {reports.documentedAdherence.comparisonPeriod} in
                   the previous period
                 </p>
               </div>
@@ -203,8 +203,8 @@ export default function InsightsPage() {
                           titleCase(report.challenge)}
                       </h3>
                       <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                        {report.occurrences} confirmed ·{" "}
-                        {report.suggestedOccurrences} awaiting review ·{" "}
+                        {report.occurrences} confirmed  - {" "}
+                        {report.suggestedOccurrences} awaiting review  - {" "}
                         {report.comparisonOccurrences} in previous period
                       </p>
                     </div>
@@ -279,7 +279,7 @@ export default function InsightsPage() {
             </div>
           ) : behaviourLoading ? (
             <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
-              Loading behavioural observations…
+              Loading behavioural observations...
             </p>
           ) : (
             <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300">

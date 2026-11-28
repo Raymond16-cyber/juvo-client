@@ -148,7 +148,7 @@ export default function VerifyOtpPage({ params }: VerifyOtpPageProps) {
         <Link href="/auth/forgot-password" className={styles.link}>
           Request a new code
         </Link>
-        {" · "}
+        {" - "}
         <Link href="/auth/login" className={styles.link}>
           Back to sign in
         </Link>

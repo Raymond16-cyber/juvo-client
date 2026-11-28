@@ -442,7 +442,7 @@ export default function HomepageSections() {
                           : "border-white/5 bg-white/[0.02] text-slate-500"
                       }`}
                     >
-                      {value || "Ã¢â‚¬Â¢"}
+                      {value || "-"}
                     </div>
                   ))}
                 </div>

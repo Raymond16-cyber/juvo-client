@@ -114,7 +114,7 @@ export default function AchievementGallery({
                 </span>
               </p>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                Feature up to three earned badges on your profile Â· {featuredCount}/3
+                Feature up to three earned badges on your profile - {featuredCount}/3
               </p>
             </div>
           </div>
@@ -171,7 +171,7 @@ export default function AchievementGallery({
 
       {loading ? (
         <Card className="p-8 text-center text-sm text-slate-500 dark:text-slate-400" interactive={false}>
-          Loading achievementsâ€¦
+          Loading achievements...
         </Card>
       ) : filtered.length ? (
         <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 xl:grid-cols-3 xl:gap-4">
@@ -237,7 +237,7 @@ export default function AchievementGallery({
                     <p className="mt-4 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                       Earned
                       {formatEarnedAt(item.earnedAt)
-                        ? ` Â· ${formatEarnedAt(item.earnedAt)}`
+                        ? ` - ${formatEarnedAt(item.earnedAt)}`
                         : ""}
                     </p>
                   )}
@@ -315,7 +315,7 @@ function AchievementDetailModal({
             <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-white/10">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-                  {achievementTierLabel(item.tier)} Â· {CATEGORY_LABELS[item.category]}
+                  {achievementTierLabel(item.tier)} - {CATEGORY_LABELS[item.category]}
                 </p>
                 <h2
                   id="achievement-detail-title"
@@ -395,7 +395,7 @@ function AchievementDetailModal({
                   >
                     <Star size={15} />
                     {featuring
-                      ? "Savingâ€¦"
+                      ? "Saving..."
                       : item.featured
                         ? "Unfeature"
                         : "Feature"}
@@ -403,7 +403,7 @@ function AchievementDetailModal({
                 </div>
               ) : (
                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                  Keep going â€” earn this badge to feature it on your profile.
+                  Keep going - earn this badge to feature it on your profile.
                 </p>
               )}
             </div>

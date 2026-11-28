@@ -3,7 +3,7 @@
  *
  * | Token | Min width | Typical use |
  * |-------|-----------|-------------|
- * | base  | 0         | phones (320–639) |
+ * | base  | 0         | phones (320-639) |
  * | sm    | 640px     | large phones / small tablets |
  * | md    | 768px     | tablets |
  * | lg    | 1024px    | compact desktop / sidebar expands |
@@ -22,7 +22,7 @@ export const BREAKPOINTS = {
   "2xl": 1536,
 } as const;
 
-/** Shared layout class strings — reuse instead of inventing new paddings. */
+/** Shared layout class strings - reuse instead of inventing new paddings. */
 export const pageShellClassName =
   "mx-auto w-full max-w-[1500px] px-3 py-5 sm:px-5 sm:py-6 lg:px-8 lg:py-9";
 

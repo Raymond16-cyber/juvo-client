@@ -818,7 +818,7 @@ useEffect(() => {
       onExplain: () => {
         void explainWinRate();
       },
-      explainLabel: metricExplainLoading ? "Explaining…" : "Explain",
+      explainLabel: metricExplainLoading ? "Explaining..." : "Explain",
     },
     {
       label: "Discipline",

@@ -98,7 +98,7 @@ export default function CalendarPage() {
                   <option value={ALL_ACCOUNTS}>All accounts</option>
                   {accounts.map((account) => (
                     <option key={account._id} value={account._id}>
-                      {account.accountName} ·{" "}
+                      {account.accountName}  - {" "}
                       {account.accountCurrency || account.currency}
                     </option>
                   ))}
