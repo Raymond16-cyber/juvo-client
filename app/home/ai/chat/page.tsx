@@ -51,6 +51,34 @@ const prompts = [
 ];
 
 const NEAR_BOTTOM_PX = 96;
+const LAST_CONVERSATION_KEY = "juvo.ai.lastConversationId";
+const NEW_CHAT_SENTINEL = "new";
+
+function readLastConversationPreference() {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(LAST_CONVERSATION_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function writeLastConversationId(id: string | null | undefined) {
+  if (typeof window === "undefined") return;
+  try {
+    if (!id) {
+      window.localStorage.removeItem(LAST_CONVERSATION_KEY);
+      return;
+    }
+    window.localStorage.setItem(LAST_CONVERSATION_KEY, id);
+  } catch {
+    // Persistence is a convenience; chat still works without it.
+  }
+}
+
+function markNewChatPreference() {
+  writeLastConversationId(NEW_CHAT_SENTINEL);
+}
 
 function isNearBottom(element: HTMLElement) {
   return (
@@ -107,6 +135,7 @@ export default function JuvoAIChatPage() {
   const [attachedJournalIds, setAttachedJournalIds] = useState<string[]>([]);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const stickToBottomRef = useRef(true);
+  const restoreAttemptedRef = useRef(false);
   const canUseAi = Boolean(access?.hasAccess);
   const canAskJournal =
     canUseAi && hasAiFeature(access, "ask_your_journal");
@@ -115,12 +144,14 @@ export default function JuvoAIChatPage() {
     access?.source === "trial" ? getTrialTimeLeft(access.trial.expiresAt) : "";
 
   const loadConversations = useCallback(async () => {
-    if (!canUseAi) return;
+    if (!canUseAi) return [] as AiConversationSummary[];
     try {
       const response = await listConversationsService();
       setConversations(response.data);
+      return response.data;
     } catch {
       // Empty history is a valid first-run state.
+      return [] as AiConversationSummary[];
     }
   }, [canUseAi]);
 
@@ -176,12 +207,62 @@ export default function JuvoAIChatPage() {
     });
   }, []);
 
+  const openConversation = useCallback(
+    async (id: string) => {
+      if (!canUseAi) return;
+      setConversationId(id);
+      writeLastConversationId(id);
+      setThreadsOpen(false);
+      stickToBottomRef.current = true;
+      try {
+        const response = await getConversationService(id);
+        setMessages(response.data.messages || []);
+        setError(null);
+      } catch (openError) {
+        writeLastConversationId(null);
+        setConversationId(undefined);
+        setMessages([]);
+        setError(
+          getApiErrorMessage(
+            openError,
+            "Juvo could not open that conversation.",
+          ),
+        );
+      }
+    },
+    [canUseAi],
+  );
+
   useEffect(() => {
     if (!canUseAi) return;
     queueMicrotask(() => {
-      void loadConversations();
+      void (async () => {
+        const list = await loadConversations();
+        if (restoreAttemptedRef.current) return;
+        restoreAttemptedRef.current = true;
+
+        const saved = readLastConversationPreference();
+        if (saved === NEW_CHAT_SENTINEL) {
+          return;
+        }
+
+        const savedStillExists = saved
+          ? list.some((conversation) => conversation._id === saved)
+          : false;
+        // Prefer the last open thread. If nothing was saved yet, open the newest.
+        const targetId = savedStillExists ? saved : saved ? null : list[0]?._id;
+
+        if (targetId) {
+          await openConversation(targetId);
+        } else if (saved) {
+          writeLastConversationId(null);
+          if (list[0]?._id) {
+            await openConversation(list[0]._id);
+          }
+        }
+      })();
     });
-  }, [canUseAi, loadConversations]);
+  }, [canUseAi, loadConversations, openConversation]);
 
   useEffect(() => {
     if (!stickToBottomRef.current) {
@@ -202,6 +283,7 @@ export default function JuvoAIChatPage() {
 
   const startNew = () => {
     setConversationId(undefined);
+    markNewChatPreference();
     setMessages([]);
     setError(null);
     setThreadsOpen(false);
@@ -243,10 +325,18 @@ export default function JuvoAIChatPage() {
       await deleteConversationsService(selectedConversationIds);
       if (conversationId && selectedConversationIds.includes(conversationId)) {
         setConversationId(undefined);
+        writeLastConversationId(null);
         setMessages([]);
       }
       cancelConversationSelection();
-      await loadConversations();
+      const remaining = await loadConversations();
+      if (
+        conversationId &&
+        selectedConversationIds.includes(conversationId) &&
+        remaining[0]?._id
+      ) {
+        await openConversation(remaining[0]._id);
+      }
     } catch (deleteError) {
       setError(
         getApiErrorMessage(
@@ -257,15 +347,6 @@ export default function JuvoAIChatPage() {
     } finally {
       setIsDeletingConversations(false);
     }
-  };
-
-  const openConversation = async (id: string) => {
-    if (!canUseAi) return;
-    setConversationId(id);
-    setThreadsOpen(false);
-    stickToBottomRef.current = true;
-    const response = await getConversationService(id);
-    setMessages(response.data.messages || []);
   };
 
   const sendMessage = async (text: string) => {
@@ -291,6 +372,7 @@ export default function JuvoAIChatPage() {
         journalIds,
       });
       setConversationId(response.data.conversationId);
+      writeLastConversationId(response.data.conversationId);
       stickToBottomRef.current = true;
       setMessages(response.data.messages);
       await loadConversations();
