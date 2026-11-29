@@ -72,6 +72,10 @@ const createDefaultTradeForm = (): CreateTradePayload => ({
   targetMode: "rr",
   sizingMode: "auto",
   session: getCurrentTradingSession(),
+  orderType: "market",
+  strategyLabel: "",
+  customSessionLabel: "",
+  setup: {},
   notes: "",
 });
 
@@ -430,6 +434,13 @@ export default function MyDayWorkflow({
         targetMode,
         sizingMode,
         session: tradeForm.session,
+        orderType: tradeForm.orderType || "market",
+        strategyLabel: tradeForm.strategyLabel || "",
+        customSessionLabel:
+          tradeForm.session === "Custom"
+            ? tradeForm.customSessionLabel || ""
+            : "",
+        setup: tradeForm.setup || {},
         notes: tradeForm.notes,
         tradingAccount: selectedAccountId,
       };

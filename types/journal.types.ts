@@ -44,6 +44,26 @@ export type CreateJournalPayload = {
   confidenceBefore?: number;
 };
 
+export type TradingSessionOption =
+  | "Asian"
+  | "Sydney"
+  | "Tokyo"
+  | "London"
+  | "New York"
+  | "Custom";
+
+export type TradeSetupPayload = {
+  higherTimeframeBias?: "bullish" | "bearish" | "ranging" | "unclear" | "";
+  marketStructure?: string;
+  entryTimeframe?: string;
+  analysisTimeframe?: string;
+  pointOfInterest?: string;
+  entryConfirmation?: string;
+  confluences?: string[] | string;
+  entryReason?: string;
+  tradeThesis?: string;
+};
+
 export type CreateTradePayload = {
   symbol: string;
   instrument:
@@ -62,7 +82,11 @@ export type CreateTradePayload = {
   plannedRR?: number;
   targetMode?: "rr" | "price";
   sizingMode?: "auto" | "manual";
-  session?: "Asian" | "Tokyo" | "London" | "New York";
+  session?: TradingSessionOption;
+  customSessionLabel?: string;
+  orderType?: "market" | "limit" | "stop" | "stop_limit" | "other";
+  strategyLabel?: string;
+  setup?: TradeSetupPayload;
   notes?: string;
   tradingAccount?: string;
 };
@@ -130,6 +154,22 @@ export interface TradeSummary extends CreateTradePayload {
   externalPositionId?: string;
   externalOrderId?: string;
   openedAt: string;
+  closedAt?: string;
+  remainingLotSize?: number | null;
+  requestedLotSize?: number | null;
+  closeReason?: string;
+  hitTakeProfit?: boolean | null;
+  hitStopLoss?: boolean | null;
+  exitFollowedPlan?: ReviewAnswer;
+  partialCloses?: Array<{
+    closedAt?: string;
+    exitPrice?: number;
+    closedLotSize?: number;
+    profitLoss?: number;
+    notes?: string;
+  }>;
+  postTradeReview?: PostTradeReview;
+  aiTradeAnalysis?: TradeAiAnalysis;
   createdAt: string;
   updatedAt: string;
 }
@@ -166,6 +206,19 @@ export interface JournalListTradeSummary {
   externalPositionId?: string;
   externalOrderId?: string;
   session?: CreateTradePayload["session"];
+  customSessionLabel?: string;
+  strategyLabel?: string;
+  orderType?: CreateTradePayload["orderType"];
+  setup?: TradeSetupPayload;
+  riskPercentage?: number;
+  remainingLotSize?: number | null;
+  closeReason?: string;
+  hitTakeProfit?: boolean | null;
+  hitStopLoss?: boolean | null;
+  exitFollowedPlan?: ReviewAnswer;
+  partialCloses?: TradeSummary["partialCloses"];
+  postTradeReview?: PostTradeReview;
+  aiTradeAnalysis?: TradeAiAnalysis;
   openedAt?: string;
   closedAt?: string;
   createdAt?: string;
@@ -284,6 +337,81 @@ export type CloseTradePayload = {
   profitLoss?: number;
   achievedRR?: number;
   notes?: string;
+  closedAt?: string;
+  closedLotSize?: number;
+  partialClose?: boolean;
+  closeReason?:
+    | "take_profit"
+    | "stop_loss"
+    | "manual_plan"
+    | "manual_impulse"
+    | "time_based"
+    | "news"
+    | "broker_stop"
+    | "partial_then_runner"
+    | "other";
+  hitTakeProfit?: boolean;
+  hitStopLoss?: boolean;
+  exitFollowedPlan?: "yes" | "partially" | "no" | "not_applicable";
+};
+
+export type ReviewAnswer = "yes" | "partially" | "no" | "not_applicable" | "";
+
+export type TradeReviewPayload = {
+  skip?: boolean;
+  emotionsBefore?: string[];
+  emotionsDuring?: string[];
+  emotionsAfter?: string[];
+  customEmotion?: string;
+  followedTradingPlan?: ReviewAnswer;
+  respectedRisk?: ReviewAnswer;
+  followedStrategy?: ReviewAnswer;
+  enteredForRightReasons?: ReviewAnswer;
+  exitedAccordingToPlan?: ReviewAnswer;
+  impulsiveDecisions?: ReviewAnswer;
+  whyEntered?: string;
+  whyClosed?: string;
+  whatWentWell?: string;
+  whatCouldImprove?: string;
+  lessonLearned?: string;
+  wouldTakeAgain?: "yes" | "no" | "depends" | "";
+  notes?: string;
+};
+
+export type TradeAiAnalysis = {
+  generatedAt?: string;
+  summary?: string;
+  strengths?: string[];
+  improvements?: string[];
+  planObservations?: string[];
+  riskObservations?: string[];
+  behaviouralObservations?: string[];
+  lessons?: string[];
+  recommendations?: string[];
+  planSuggestionHints?: Array<Record<string, unknown>>;
+  cached?: boolean;
+};
+
+export type PostTradeReview = {
+  completedAt?: string | null;
+  skippedAt?: string | null;
+  emotionsBefore?: string[];
+  emotionsDuring?: string[];
+  emotionsAfter?: string[];
+  customEmotion?: string;
+  followedTradingPlan?: ReviewAnswer;
+  respectedRisk?: ReviewAnswer;
+  followedStrategy?: ReviewAnswer;
+  enteredForRightReasons?: ReviewAnswer;
+  exitedAccordingToPlan?: ReviewAnswer;
+  impulsiveDecisions?: ReviewAnswer;
+  whyEntered?: string;
+  whyClosed?: string;
+  whatWentWell?: string;
+  whatCouldImprove?: string;
+  lessonLearned?: string;
+  wouldTakeAgain?: "yes" | "no" | "depends" | "";
+  notes?: string;
 };
 
 export interface JournalStreakDay {
@@ -389,6 +517,8 @@ export interface CloseTradeResponse {
   data: TradeSummary;
   message: string;
   tradingAccount?: TradingAccountOutcome | null;
+  partialClose?: boolean;
+  reviewRequired?: boolean;
 }
 
 export interface JournalListPagination {

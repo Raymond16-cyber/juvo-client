@@ -123,6 +123,12 @@ export interface AnalyticsData {
     };
     note?: string;
   };
+  tradeReviews?: {
+    reviewedTrades: number;
+    topEmotions: Array<{ emotion: string; count: number }>;
+    topCloseReasons: Array<{ reason: string; count: number }>;
+    note?: string;
+  };
   accounts: Array<{
     _id: string;
     accountName: string;

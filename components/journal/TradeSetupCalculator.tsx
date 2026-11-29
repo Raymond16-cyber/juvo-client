@@ -7,10 +7,14 @@ import {
   getCurrentTradingSession,
   TRADING_SESSIONS,
 } from "@/lib/trading-session";
-import { controlClassName } from "@/lib/ui";
+import { controlClassName, textareaClassName } from "@/lib/ui";
 import { previewTradeSetupService } from "@/services/journal.service";
-import { CreateTradePayload, TradeSetupPreview } from "@/types/journal.types";
-import { Calculator, Info } from "lucide-react";
+import {
+  CreateTradePayload,
+  TradeSetupPayload,
+  TradeSetupPreview,
+} from "@/types/journal.types";
+import { Calculator, ChevronDown, ChevronUp, Info } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 type TradeSetupCalculatorProps = {
@@ -30,6 +34,21 @@ const INSTRUMENTS: CreateTradePayload["instrument"][] = [
   "others",
 ];
 
+const ORDER_TYPES: NonNullable<CreateTradePayload["orderType"]>[] = [
+  "market",
+  "limit",
+  "stop",
+  "stop_limit",
+  "other",
+];
+
+const HTF_BIAS: NonNullable<TradeSetupPayload["higherTimeframeBias"]>[] = [
+  "bullish",
+  "bearish",
+  "ranging",
+  "unclear",
+];
+
 export default function TradeSetupCalculator({
   value,
   onChange,
@@ -40,11 +59,23 @@ export default function TradeSetupCalculator({
   const [preview, setPreview] = useState<TradeSetupPreview | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showSetupDetails, setShowSetupDetails] = useState(false);
   const targetMode = value.targetMode || "rr";
   const sizingMode = value.sizingMode || "auto";
+  const setup = value.setup || {};
 
   const patch = (partial: Partial<CreateTradePayload>) => {
     onChange({ ...value, ...partial });
+  };
+
+  const patchSetup = (partial: Partial<TradeSetupPayload>) => {
+    onChange({
+      ...value,
+      setup: {
+        ...setup,
+        ...partial,
+      },
+    });
   };
 
   const canPreview = useMemo(() => {
@@ -196,6 +227,26 @@ export default function TradeSetupCalculator({
           <option value="long">Buy / Long</option>
           <option value="short">Sell / Short</option>
         </select>
+        <select
+          className={controlClassName}
+          value={value.orderType || "market"}
+          disabled={disabled}
+          onChange={(event) =>
+            patch({
+              orderType: event.target
+                .value as CreateTradePayload["orderType"],
+            })
+          }
+        >
+          {ORDER_TYPES.map((item) => (
+            <option key={item} value={item}>
+              {item.replaceAll("_", " ")}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
         <div className="min-w-0">
           <button
             type="button"
@@ -223,7 +274,36 @@ export default function TradeSetupCalculator({
             ))}
           </select>
         </div>
+        <label className="block">
+          <span className="mb-1 block text-xs font-semibold text-slate-500">
+            Strategy
+          </span>
+          <input
+            className={controlClassName}
+            placeholder="e.g. London OB"
+            value={value.strategyLabel || ""}
+            disabled={disabled}
+            onChange={(event) => patch({ strategyLabel: event.target.value })}
+          />
+        </label>
       </div>
+
+      {value.session === "Custom" ? (
+        <label className="block">
+          <span className="mb-1 block text-xs font-semibold text-slate-500">
+            Custom session label
+          </span>
+          <input
+            className={controlClassName}
+            placeholder="e.g. Pre-London"
+            value={value.customSessionLabel || ""}
+            disabled={disabled}
+            onChange={(event) =>
+              patch({ customSessionLabel: event.target.value })
+            }
+          />
+        </label>
+      ) : null}
 
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
@@ -371,6 +451,153 @@ export default function TradeSetupCalculator({
             required={sizingMode === "manual"}
           />
         </label>
+      </div>
+
+      <div className="rounded-2xl border border-slate-200 dark:border-white/10">
+        <button
+          type="button"
+          className="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-sm font-semibold text-slate-800 dark:text-slate-100"
+          onClick={() => setShowSetupDetails((current) => !current)}
+        >
+          <span>Setup and analysis (optional)</span>
+          {showSetupDetails ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+        </button>
+        {showSetupDetails ? (
+          <div className="space-y-3 border-t border-slate-200 p-3 dark:border-white/10">
+            <div className="grid grid-cols-2 gap-3">
+              <label className="block">
+                <span className="mb-1 block text-xs font-semibold text-slate-500">
+                  HTF bias
+                </span>
+                <select
+                  className={controlClassName}
+                  value={setup.higherTimeframeBias || ""}
+                  disabled={disabled}
+                  onChange={(event) =>
+                    patchSetup({
+                      higherTimeframeBias: event.target
+                        .value as TradeSetupPayload["higherTimeframeBias"],
+                    })
+                  }
+                >
+                  <option value="">Skip</option>
+                  {HTF_BIAS.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-xs font-semibold text-slate-500">
+                  Entry timeframe
+                </span>
+                <input
+                  className={controlClassName}
+                  placeholder="e.g. M15"
+                  value={setup.entryTimeframe || ""}
+                  disabled={disabled}
+                  onChange={(event) =>
+                    patchSetup({ entryTimeframe: event.target.value })
+                  }
+                />
+              </label>
+            </div>
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-slate-500">
+                Market structure
+              </span>
+              <input
+                className={controlClassName}
+                placeholder="e.g. BOS into discount"
+                value={setup.marketStructure || ""}
+                disabled={disabled}
+                onChange={(event) =>
+                  patchSetup({ marketStructure: event.target.value })
+                }
+              />
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-slate-500">
+                Point of interest
+              </span>
+              <input
+                className={controlClassName}
+                placeholder="e.g. FVG / OB"
+                value={setup.pointOfInterest || ""}
+                disabled={disabled}
+                onChange={(event) =>
+                  patchSetup({ pointOfInterest: event.target.value })
+                }
+              />
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-slate-500">
+                Entry confirmation
+              </span>
+              <input
+                className={controlClassName}
+                placeholder="e.g. displacement + MSS"
+                value={setup.entryConfirmation || ""}
+                disabled={disabled}
+                onChange={(event) =>
+                  patchSetup({ entryConfirmation: event.target.value })
+                }
+              />
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-slate-500">
+                Confluences
+              </span>
+              <input
+                className={controlClassName}
+                placeholder="Comma-separated"
+                value={
+                  Array.isArray(setup.confluences)
+                    ? setup.confluences.join(", ")
+                    : setup.confluences || ""
+                }
+                disabled={disabled}
+                onChange={(event) =>
+                  patchSetup({
+                    confluences: event.target.value
+                      .split(",")
+                      .map((item) => item.trim())
+                      .filter(Boolean),
+                  })
+                }
+              />
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-slate-500">
+                Reason for entry
+              </span>
+              <textarea
+                className={textareaClassName}
+                rows={2}
+                value={setup.entryReason || ""}
+                disabled={disabled}
+                onChange={(event) =>
+                  patchSetup({ entryReason: event.target.value })
+                }
+              />
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-slate-500">
+                Trade thesis
+              </span>
+              <textarea
+                className={textareaClassName}
+                rows={2}
+                value={setup.tradeThesis || ""}
+                disabled={disabled}
+                onChange={(event) =>
+                  patchSetup({ tradeThesis: event.target.value })
+                }
+              />
+            </label>
+          </div>
+        ) : null}
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 text-sm dark:border-white/10 dark:bg-white/[0.04]">

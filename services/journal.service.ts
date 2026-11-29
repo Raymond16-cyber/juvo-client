@@ -7,6 +7,9 @@ import {
   CreateTradePayload,
   CreateTradeResponse,
   TradeSetupPreview,
+  TradeReviewPayload,
+  TradeSummary,
+  TradeAiAnalysis,
   JournalDetailResponse,
   JournalExport,
   JournalStatusResponse,
@@ -156,6 +159,31 @@ export const closeJournalTradeService = async (
     `/journal/${journalId}/trades/${tradeId}/close`,
     { data },
   );
+  return response.data;
+};
+
+export const submitTradeReviewService = async (
+  journalId: string,
+  tradeId: string,
+  data: TradeReviewPayload,
+) => {
+  const response = await api.post<{
+    message: string;
+    data: TradeSummary;
+    skipped?: boolean;
+  }>(`/journal/${journalId}/trades/${tradeId}/review`, { data });
+  return response.data;
+};
+
+export const generateTradeAnalysisService = async (payload: {
+  journalId: string;
+  tradeId: string;
+  forceRefresh?: boolean;
+}) => {
+  const response = await api.post<{
+    message: string;
+    data: TradeAiAnalysis;
+  }>("/ai/trade-analysis", payload, { timeout: 60000 });
   return response.data;
 };
 

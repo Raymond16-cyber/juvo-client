@@ -15,6 +15,7 @@ import {
   Activity,
   BarChart3,
   Gauge,
+  HeartPulse,
   LineChart,
   ShieldCheck,
   TrendingDown,
@@ -305,6 +306,81 @@ export default function AnalyticsPage() {
               icon={ShieldCheck}
               title="No compliance reviews yet"
               body="Run plan compliance from a journal entry to start tracking followed vs violated sessions."
+            />
+          )}
+        </Card>
+
+        <Card className="p-4 sm:p-5">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-bold text-slate-950 dark:text-white">
+                Trade reviews
+              </h2>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Emotions and close reasons reported after trades.
+              </p>
+            </div>
+            <HeartPulse className="text-primary" size={18} />
+          </div>
+          {data?.tradeReviews?.reviewedTrades ? (
+            <div className="mt-4 space-y-4">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-white/[0.04]">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Reviewed trades
+                </p>
+                <p className="mt-1 text-xl font-semibold text-slate-950 dark:text-white">
+                  {data.tradeReviews.reviewedTrades}
+                </p>
+              </div>
+              <div className="grid gap-3 lg:grid-cols-2">
+                <div>
+                  <p className="text-sm font-semibold text-slate-950 dark:text-white">
+                    Most reported emotions
+                  </p>
+                  {data.tradeReviews.topEmotions.length ? (
+                    <ul className="mt-2 space-y-1 text-sm text-slate-600 dark:text-slate-300">
+                      {data.tradeReviews.topEmotions.map((item) => (
+                        <li key={item.emotion} className="capitalize">
+                          {item.emotion} - {item.count}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                      No emotion tags yet.
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-slate-950 dark:text-white">
+                    Top close reasons
+                  </p>
+                  {data.tradeReviews.topCloseReasons.length ? (
+                    <ul className="mt-2 space-y-1 text-sm text-slate-600 dark:text-slate-300">
+                      {data.tradeReviews.topCloseReasons.map((item) => (
+                        <li key={item.reason}>
+                          {item.reason.replaceAll("_", " ")} - {item.count}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                      No close reasons yet.
+                    </p>
+                  )}
+                </div>
+              </div>
+              {data.tradeReviews.note ? (
+                <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
+                  {data.tradeReviews.note}
+                </p>
+              ) : null}
+            </div>
+          ) : (
+            <EmptyState
+              icon={HeartPulse}
+              title="No post-trade reviews yet"
+              body="Complete an immediate review after closing a trade to unlock emotion and close-reason insights."
             />
           )}
         </Card>

@@ -3,7 +3,9 @@
 import DashboardShell from "@/components/dashboard/DashboardShell";
 import PendingBehaviourFlags from "@/components/journal/PendingBehaviourFlags";
 import PlanComplianceCard from "@/components/journal/PlanComplianceCard";
+import PostTradeReviewModal from "@/components/journal/PostTradeReviewModal";
 import SmartJournalInterviewer from "@/components/journal/SmartJournalInterviewer";
+import TradeLifecyclePanel from "@/components/journal/TradeLifecyclePanel";
 import TradeScreenshotReview, {
   ScreenshotReviewDisplay,
 } from "@/components/journal/TradeScreenshotReview";
@@ -28,11 +30,27 @@ import { useAuthStore } from "@/stores/auth.store";
 import { useJournalStore } from "@/stores/journal.store";
 import { AiAccess } from "@/types/ai.types";
 import { BehaviourFlag } from "@/types/behaviour.types";
-import { CompleteJournalPayload } from "@/types/journal.types";
+import {
+  CloseTradePayload,
+  CompleteJournalPayload,
+  TradeSummary,
+} from "@/types/journal.types";
 import { ArrowLeft, Bot, CheckCircle2, NotebookPen } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+
+const CLOSE_REASONS: NonNullable<CloseTradePayload["closeReason"]>[] = [
+  "take_profit",
+  "stop_loss",
+  "manual_plan",
+  "manual_impulse",
+  "time_based",
+  "news",
+  "broker_stop",
+  "partial_then_runner",
+  "other",
+];
 
 const defaultReview: CompleteJournalPayload = {
   afterTrading: "",
@@ -105,9 +123,20 @@ export default function JournalDetailPage() {
   const [review, setReview] = useState(defaultReview);
   const [closingTradeId, setClosingTradeId] = useState<string | null>(null);
   const [exitPrice, setExitPrice] = useState("");
+  const [closedLotSize, setClosedLotSize] = useState("");
+  const [partialClose, setPartialClose] = useState(false);
+  const [closeReason, setCloseReason] = useState<
+    CloseTradePayload["closeReason"] | ""
+  >("");
+  const [hitTakeProfit, setHitTakeProfit] = useState("");
+  const [hitStopLoss, setHitStopLoss] = useState("");
+  const [exitFollowedPlan, setExitFollowedPlan] = useState<
+    CloseTradePayload["exitFollowedPlan"] | ""
+  >("");
   const [closeStatus, setCloseStatus] = useState<
     "Closed" | "Breakeven" | "Cancelled"
   >("Closed");
+  const [reviewTrade, setReviewTrade] = useState<TradeSummary | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const messageTimerRef = useRef<number | null>(null);
 
@@ -266,6 +295,12 @@ export default function JournalDetailPage() {
   const resetCloseForm = () => {
     setClosingTradeId(null);
     setExitPrice("");
+    setClosedLotSize("");
+    setPartialClose(false);
+    setCloseReason("");
+    setHitTakeProfit("");
+    setHitStopLoss("");
+    setExitFollowedPlan("");
     setCloseStatus("Closed");
     setScreenshotFile(null);
     setScreenshotError(null);
@@ -280,14 +315,29 @@ export default function JournalDetailPage() {
 
     try {
       const tradeId = closingTradeId;
-      const response = await closeTrade(journal._id, tradeId, {
+      const payload: CloseTradePayload = {
         exitPrice: Number(exitPrice),
         status: closeStatus,
-      });
+        partialClose,
+      };
+      if (Number(closedLotSize) > 0) {
+        payload.closedLotSize = Number(closedLotSize);
+      }
+      if (closeReason) payload.closeReason = closeReason;
+      if (hitTakeProfit === "yes" || hitTakeProfit === "no") {
+        payload.hitTakeProfit = hitTakeProfit === "yes";
+      }
+      if (hitStopLoss === "yes" || hitStopLoss === "no") {
+        payload.hitStopLoss = hitStopLoss === "yes";
+      }
+      if (exitFollowedPlan) payload.exitFollowedPlan = exitFollowedPlan;
+
+      const response = await closeTrade(journal._id, tradeId, payload);
 
       const accountStatus = response.tradingAccount?.status;
-      let closeMessage =
-        accountStatus === "Passed"
+      let closeMessage = response.partialClose
+        ? "Partial close saved. Remaining position is still open."
+        : accountStatus === "Passed"
           ? "Trade closed. This trading account has passed its profit target."
           : accountStatus === "Breached"
             ? "Trade closed. This trading account has been breached."
@@ -318,6 +368,10 @@ export default function JournalDetailPage() {
       showPageMessage(closeMessage);
       resetCloseForm();
       await getJournalById(journal._id);
+
+      if (response.reviewRequired && response.data) {
+        setReviewTrade(response.data);
+      }
     } catch {
       // closeTrade already stores the error in the journal store.
     } finally {
@@ -463,17 +517,30 @@ export default function JournalDetailPage() {
                             {trade.symbol} - {trade.direction}
                           </p>
                           <p className="juvo-break-words mt-1 text-sm text-slate-500 dark:text-slate-400">
-                            {trade.instrument} - {trade.session || "No session"}{" "}
+                            {trade.instrument} -{" "}
+                            {trade.session === "Custom" && trade.customSessionLabel
+                              ? trade.customSessionLabel
+                              : trade.session || "No session"}{" "}
                             - {trade.status}
+                            {trade.strategyLabel
+                              ? ` - ${trade.strategyLabel}`
+                              : ""}
                             {trade.tradingAccount &&
                             typeof trade.tradingAccount !== "string"
                               ? ` - ${trade.tradingAccount.accountName}`
                               : ""}
                           </p>
                           <p className="juvo-break-words mt-2 text-sm text-slate-600 dark:text-slate-300">
-                            Entry {trade.entryPrice} - SL{" "}
-                            {trade.stopLoss ?? "N/A"} - TP{" "}
+                            Entry {trade.entryPrice}
+                            {trade.exitPrice != null
+                              ? ` - Exit ${trade.exitPrice}`
+                              : ""}{" "}
+                            - SL {trade.stopLoss ?? "N/A"} - TP{" "}
                             {trade.takeProfit ?? "N/A"} - Size {trade.lotSize}
+                            {trade.remainingLotSize != null &&
+                            trade.status === "Open"
+                              ? ` (remaining ${trade.remainingLotSize})`
+                              : ""}
                           </p>
                           {trade.notes ? (
                             <p className="juvo-break-words mt-2 text-sm text-slate-500 dark:text-slate-400">
@@ -493,6 +560,9 @@ export default function JournalDetailPage() {
                           </p>
                           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                             RR {trade.achievedRR ?? trade.plannedRR ?? "N/A"}
+                            {trade.riskPercentage != null
+                              ? ` - Risk ${trade.riskPercentage}%`
+                              : ""}
                           </p>
                           {trade.status === "Open" &&
                           (!trade.source || trade.source === "manual") ? (
@@ -502,6 +572,18 @@ export default function JournalDetailPage() {
                               onClick={() => {
                                 setClosingTradeId(trade._id);
                                 setExitPrice(String(trade.takeProfit || ""));
+                                setClosedLotSize(
+                                  String(
+                                    trade.remainingLotSize ??
+                                      trade.lotSize ??
+                                      "",
+                                  ),
+                                );
+                                setPartialClose(false);
+                                setCloseReason("");
+                                setHitTakeProfit("");
+                                setHitStopLoss("");
+                                setExitFollowedPlan("");
                                 setScreenshotFile(null);
                                 setScreenshotError(null);
                               }}
@@ -526,6 +608,16 @@ export default function JournalDetailPage() {
                           ) : null}
                         </div>
                       </div>
+                      <TradeLifecyclePanel
+                        trade={trade}
+                        onReview={
+                          trade.status !== "Open" &&
+                          trade.status !== "Cancelled" &&
+                          !trade.postTradeReview?.completedAt
+                            ? () => setReviewTrade(trade as TradeSummary)
+                            : undefined
+                        }
+                      />
                       {trade.screenshotAnalysis ? (
                         <ScreenshotReviewDisplay
                           key={`${trade._id}-${expandedReviewTradeId === trade._id ? "open" : "closed"}`}
@@ -591,10 +683,22 @@ export default function JournalDetailPage() {
                         disabled={analyzingScreenshot}
                         onChange={(event) => setExitPrice(event.target.value)}
                       />
+                      <input
+                        className={controlClassName}
+                        type="number"
+                        min="0"
+                        step="any"
+                        placeholder="Closed volume"
+                        value={closedLotSize}
+                        disabled={analyzingScreenshot}
+                        onChange={(event) =>
+                          setClosedLotSize(event.target.value)
+                        }
+                      />
                       <select
                         className={controlClassName}
                         value={closeStatus}
-                        disabled={analyzingScreenshot}
+                        disabled={analyzingScreenshot || partialClose}
                         onChange={(event) =>
                           setCloseStatus(
                             event.target.value as typeof closeStatus,
@@ -605,16 +709,80 @@ export default function JournalDetailPage() {
                         <option value="Breakeven">Breakeven</option>
                         <option value="Cancelled">Cancelled</option>
                       </select>
-                      <Button
-                        type="submit"
-                        className="w-full sm:col-span-2 lg:col-span-1"
-                        loading={isLoading || analyzingScreenshot}
-                        disabled={isLoading || analyzingScreenshot}
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                      <select
+                        className={controlClassName}
+                        value={closeReason}
+                        disabled={analyzingScreenshot}
+                        onChange={(event) =>
+                          setCloseReason(
+                            event.target.value as typeof closeReason,
+                          )
+                        }
                       >
-                        {analyzingScreenshot
-                          ? "Saving and reviewing..."
-                          : "Save close"}
-                      </Button>
+                        <option value="">Close reason (optional)</option>
+                        {CLOSE_REASONS.map((reason) => (
+                          <option key={reason} value={reason}>
+                            {reason.replaceAll("_", " ")}
+                          </option>
+                        ))}
+                      </select>
+                      <select
+                        className={controlClassName}
+                        value={hitTakeProfit}
+                        disabled={analyzingScreenshot}
+                        onChange={(event) =>
+                          setHitTakeProfit(event.target.value)
+                        }
+                      >
+                        <option value="">Hit take profit?</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                      </select>
+                      <select
+                        className={controlClassName}
+                        value={hitStopLoss}
+                        disabled={analyzingScreenshot}
+                        onChange={(event) => setHitStopLoss(event.target.value)}
+                      >
+                        <option value="">Hit stop loss?</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                      </select>
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <select
+                        className={controlClassName}
+                        value={exitFollowedPlan}
+                        disabled={analyzingScreenshot}
+                        onChange={(event) =>
+                          setExitFollowedPlan(
+                            event.target.value as typeof exitFollowedPlan,
+                          )
+                        }
+                      >
+                        <option value="">Exit followed plan?</option>
+                        <option value="yes">Yes</option>
+                        <option value="partially">Partially</option>
+                        <option value="no">No</option>
+                        <option value="not_applicable">Not applicable</option>
+                      </select>
+                      <label className="flex min-h-11 items-center gap-3 rounded-xl border border-slate-200 px-3 text-sm text-slate-600 dark:border-white/10 dark:text-slate-300">
+                        <input
+                          type="checkbox"
+                          className="h-4 w-4 accent-cyan-400"
+                          checked={partialClose}
+                          disabled={analyzingScreenshot}
+                          onChange={(event) => {
+                            setPartialClose(event.target.checked);
+                            if (event.target.checked) {
+                              setCloseStatus("Closed");
+                            }
+                          }}
+                        />
+                        Partial close (keep remaining open)
+                      </label>
                     </div>
                     <TradeScreenshotReview
                       access={aiAccess}
@@ -625,6 +793,18 @@ export default function JournalDetailPage() {
                       error={screenshotError}
                       mode="picker"
                     />
+                    <Button
+                      type="submit"
+                      className="w-full"
+                      loading={isLoading || analyzingScreenshot}
+                      disabled={isLoading || analyzingScreenshot}
+                    >
+                      {analyzingScreenshot
+                        ? "Saving and reviewing..."
+                        : partialClose
+                          ? "Save partial close"
+                          : "Save close"}
+                    </Button>
                   </form>
                   <div className="mt-4 rounded-2xl bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:bg-white/[0.04] dark:text-slate-300">
                     {estimatedClose ? (
@@ -874,6 +1054,27 @@ export default function JournalDetailPage() {
           </Card>
         )}
       </div>
+
+      {journal && reviewTrade ? (
+        <PostTradeReviewModal
+          journalId={journal._id}
+          trade={reviewTrade}
+          open={Boolean(reviewTrade)}
+          onClose={() => setReviewTrade(null)}
+          onSaved={async (trade, analysis) => {
+            setReviewTrade({
+              ...trade,
+              ...(analysis ? { aiTradeAnalysis: analysis } : {}),
+            });
+            showPageMessage(
+              analysis
+                ? "Trade review and Juvo analysis saved."
+                : "Trade review saved.",
+            );
+            await getJournalById(journal._id);
+          }}
+        />
+      ) : null}
     </DashboardShell>
   );
 }

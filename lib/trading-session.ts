@@ -1,10 +1,18 @@
-export type TradingSession = "Asian" | "Tokyo" | "London" | "New York";
+export type TradingSession =
+  | "Asian"
+  | "Sydney"
+  | "Tokyo"
+  | "London"
+  | "New York"
+  | "Custom";
 
 export const TRADING_SESSIONS: TradingSession[] = [
   "Asian",
+  "Sydney",
   "Tokyo",
   "London",
   "New York",
+  "Custom",
 ];
 
 export function getCurrentTradingSession(
